@@ -1,0 +1,26 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://elboujaddaini.com/guias/obras-en-verano-menorca/#articulo",
+      "headline": "Obras en verano en Menorca: horarios por municipio",
+      "description": "Qué municipios prohíben la maquinaria pesada en julio y agosto y qué horario rige en mayo, junio, septiembre y octubre.",
+      "inLanguage": "es",
+      "datePublished": "2027-03-01",
+      "dateModified": "2027-03-01",
+      "author": { "@id": "https://elboujaddaini.com/sobre-nosotros/#mohamed" },
+      "publisher": { "@id": "https://elboujaddaini.com/#empresa" },
+      "image": "https://elboujaddaini.com/img/guias/obras-verano-menorca.jpg",
+      "mainEntityOfPage": "https://elboujaddaini.com/guias/obras-en-verano-menorca/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://elboujaddaini.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guías", "item": "https://elboujaddaini.com/guias/" },
+        { "@type": "ListItem", "position": 3, "name": "Obras en verano en Menorca" }
+      ]
+    }
+  ]
+}

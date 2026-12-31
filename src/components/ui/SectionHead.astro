@@ -1,0 +1,44 @@
+---
+/**
+ * Encabezado de sección: H2, entradilla y acciones apiladas en una sola
+ * columna, alineadas a la izquierda como el titular de la portada. El H2 sale
+ * tal cual de la arquitectura.
+ */
+interface Props {
+  title: string;
+  id: string;
+  intro?: string;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { title, id, intro, tone = 'dark', class: className } = Astro.props;
+---
+
+<header class:list={['head', `head--${tone}`, className]}>
+  <h2 class="head__title" id={id}>{title}</h2>
+  {(intro || Astro.slots.has('default')) && <div class="head__intro">{intro && <p>{intro}</p>}<slot /></div>}
+</header>
+
+<style>
+  .head { display: grid; justify-items: start; }
+  .head__title {
+    max-width: 16ch;
+    font-size: var(--step-4);
+    font-weight: 320;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  .head__intro {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+    margin-top: var(--space-m);
+    font-size: var(--step-1);
+    line-height: 1.4;
+    max-width: 42ch;
+  }
+
+  .head--dark .head__title { color: var(--mares); }
+  .head--dark .head__intro { color: var(--cal); }
+  .head--light .head__intro { color: var(--muted); }
+</style>

@@ -1,0 +1,32 @@
+---
+/**
+ * Agradecimiento del formulario (ES-50, noindex). Llega aquí quien envía el
+ * formulario sin JavaScript; con JavaScript la confirmación sale en la propia
+ * página.
+ */
+import Base from '@/layouts/Base.astro';
+import PageIntro from '@/components/ui/PageIntro.astro';
+import Button from '@/components/ui/Button.astro';
+import { page, livePath } from '@/lib/arquitectura';
+import { site, telHref, whatsappHref } from '@/data/site';
+
+const p = page('ES-50');
+const proyectos = livePath('/proyectos/');
+---
+
+<Base page={p}>
+  <PageIntro kicker="Solicitud enviada" title={p.h1}>
+    <p>Gracias. Te llamamos en horario de oficina, de lunes a viernes de 7:30 a 15:30, para concertar la visita.</p>
+    <p>Si es urgente, llámanos al <a href={telHref}>{site.phone.display}</a> o escríbenos por WhatsApp.</p>
+    <div class="actions">
+      <Button href={whatsappHref('es')} variant="ink" iconStart="whatsapp" external data-ubicacion="cuerpo">WhatsApp</Button>
+      {proyectos && <Button href={proyectos} variant="outline" icon="arrow-right">Ver proyectos</Button>}
+      <Button href="/" variant="outline">Volver al inicio</Button>
+    </div>
+  </PageIntro>
+</Base>
+
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  :global(.intro__body a) { color: var(--ink); }
+</style>

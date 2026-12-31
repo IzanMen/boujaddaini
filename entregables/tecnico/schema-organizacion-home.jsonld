@@ -1,0 +1,88 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "GeneralContractor",
+      "@id": "https://elboujaddaini.com/#empresa",
+      "name": "Obras El Boujaddaini",
+      "alternateName": ["El Boujaddaini", "Elboujaddaini", "Obras El Boujaddaini S.L."],
+      "legalName": "PENDIENTE: razón social que factura (p. ej. EL BOUJADDAINI SL)",
+      "taxID": "PENDIENTE: CIF",
+      "url": "https://elboujaddaini.com/",
+      "logo": "https://elboujaddaini.com/img/logo-obras-el-boujaddaini.png",
+      "image": [
+        "https://elboujaddaini.com/img/oficina-es-castell.jpg",
+        "https://elboujaddaini.com/img/equipo-obras-el-boujaddaini.jpg"
+      ],
+      "description": "Empresa de construcción y reformas en Menorca: reformas integrales, obra nueva, rehabilitación de casas antiguas, pared seca, marés, cubiertas, fachadas, SATE, impermeabilización y piscinas.",
+      "telephone": "+34696242576",
+      "email": "PENDIENTE: info@elboujaddaini.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. d'es Castell, 12",
+        "addressLocality": "Es Castell",
+        "postalCode": "07720",
+        "addressRegion": "Illes Balears",
+        "addressCountry": "ES"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 39.879688, "longitude": 4.2891148 },
+      "hasMap": "https://maps.google.com/?cid=7659396297538236751",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "07:30",
+          "closes": "15:30"
+        }
+      ],
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Menorca" },
+        { "@type": "City", "name": "Maó" },
+        { "@type": "City", "name": "Es Castell" },
+        { "@type": "City", "name": "Sant Lluís" },
+        { "@type": "City", "name": "Ciutadella de Menorca" },
+        { "@type": "City", "name": "Alaior" },
+        { "@type": "City", "name": "Es Mercadal" },
+        { "@type": "City", "name": "Ferreries" },
+        { "@type": "City", "name": "Es Migjorn Gran" }
+      ],
+      "knowsLanguage": ["es", "en", "fr"],
+      "founder": { "@id": "https://elboujaddaini.com/sobre-nosotros/#mohamed" },
+      "foundingDate": "2019-08-27",
+      "sameAs": [
+        "https://maps.google.com/?cid=7659396297538236751",
+        "https://www.facebook.com/ObrasElBoujaddaini/",
+        "https://www.instagram.com/obras.elboujaddaini.s.l/",
+        "PENDIENTE: perfil de Habitissimo",
+        "PENDIENTE: perfil de Houzz",
+        "PENDIENTE: página de LinkedIn"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios de construcción y reformas en Menorca",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@id": "https://elboujaddaini.com/reformas-integrales-menorca/#servicio" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://elboujaddaini.com/construccion-viviendas-menorca/#servicio" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://elboujaddaini.com/rehabilitacion-casas-antiguas-menorca/#servicio" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://elboujaddaini.com/pared-seca-menorca/#servicio" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://elboujaddaini.com/restauracion-mares-menorca/#servicio" } }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://elboujaddaini.com/sobre-nosotros/#mohamed",
+      "name": "Mohamed El Boujaddaini",
+      "jobTitle": "Fundador y jefe de obra",
+      "worksFor": { "@id": "https://elboujaddaini.com/#empresa" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://elboujaddaini.com/#web",
+      "url": "https://elboujaddaini.com/",
+      "name": "Obras El Boujaddaini",
+      "inLanguage": "es",
+      "publisher": { "@id": "https://elboujaddaini.com/#empresa" }
+    }
+  ]
+}

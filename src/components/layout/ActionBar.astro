@@ -1,0 +1,90 @@
+---
+/**
+ * Barra de contacto rápido (Llamar · WhatsApp · Presupuesto). En escritorio es
+ * una píldora flotante; en móvil, la barra fija inferior de la arquitectura.
+ * Aparece al dejar atrás la cabecera de la página y se aparta cuando el
+ * formulario de presupuesto está en pantalla, para no repetirlo.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { telHref, whatsappHref } from '@/data/site';
+
+interface Props {
+  quoteHref?: string;
+}
+const { quoteHref = '/contacto/' } = Astro.props;
+---
+
+<nav class="bar" aria-label="Contacto rápido" data-action-bar>
+  <a class="bar__item" href={telHref} data-evento="click_to_call" data-ubicacion="barra">
+    <Icon name="phone" /><span>Llamar</span>
+  </a>
+  <a class="bar__item" href={whatsappHref('es')} target="_blank" rel="noopener" data-evento="whatsapp_click" data-ubicacion="barra">
+    <Icon name="whatsapp" /><span>WhatsApp</span><span class="sr-only"> (se abre en otra pestaña)</span>
+  </a>
+  <a class="bar__item bar__item--main" href={quoteHref} data-evento="cta_presupuesto" data-ubicacion="barra">
+    <span>Presupuesto</span><Icon name="arrow-right" />
+  </a>
+</nav>
+
+<style>
+  .bar {
+    position: fixed;
+    left: 50%;
+    bottom: max(var(--frame), env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--pill);
+    background: rgb(16 25 19 / 0.78);
+    border: 1px solid rgb(243 238 229 / 0.12);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    color: var(--cal);
+    translate: -50% calc(100% + 2 * var(--frame));
+    opacity: 0;
+    /* Oculta también para el teclado y los lectores mientras no se ve */
+    visibility: hidden;
+    transition: translate var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease-out), visibility 0s linear var(--dur-slow);
+  }
+  .bar[data-visible] { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: opacity var(--dur) linear; } }
+
+  .bar__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    min-height: 44px;
+    padding: 0 1.1em;
+    border-radius: var(--pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+    transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+  }
+  .bar__item :global(.icon) { width: 1.2em; height: 1.2em; }
+  .bar__item--main { background: var(--mares); color: var(--ink); }
+  @media (hover: hover) {
+    .bar__item:hover { background: rgb(243 238 229 / 0.1); }
+    .bar__item--main:hover { background: var(--cal); }
+  }
+
+  @media (max-width: 719px) {
+    .bar {
+      left: var(--frame);
+      right: var(--frame);
+      translate: 0 calc(100% + 2 * var(--frame));
+      justify-content: stretch;
+      border-radius: calc(var(--radius-l) + 4px);
+    }
+    .bar[data-visible] { translate: 0 0; }
+    .bar__item { flex: 1; padding: 0 0.6em; }
+  }
+</style>

@@ -1,0 +1,304 @@
+---
+/**
+ * 11 · Pide presupuesto. Formulario del estudio: seis campos o menos, fotos
+ * opcionales, antispam invisible, aviso RGPD, confirmación en pantalla y email
+ * automático (lo envía /api/presupuesto).
+ *
+ * Sin JavaScript funciona igual: se envía al servidor y vuelve a /gracias/.
+ * Con JavaScript: validación en línea, fotos comprimidas en el propio móvil y
+ * eventos quote_start, photo_upload y generate_lead.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import LiveStatus from '@/components/ui/LiveStatus.astro';
+import { municipios } from '@/data/portada';
+import { site, telHref, whatsappHref, mailHref } from '@/data/site';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+const tipos = [
+  'Reforma integral',
+  'Baño',
+  'Cocina',
+  'Obra nueva',
+  'Casa antigua',
+  'Pared seca o piedra',
+  'Tejado o fachada',
+  'Humedades o impermeabilización',
+  'Piscina',
+  'Reparación o mantenimiento',
+  'Otra obra',
+];
+const renderedAt = Date.now();
+---
+
+<section class="panel panel--cal quote" id="presupuesto" aria-labelledby="presupuesto-title" data-quote>
+  <div class="container quote__inner">
+    <div class="quote__intro">
+      <h2 class="quote__title" id="presupuesto-title">{title}</h2>
+      <p class="quote__lead">Cuéntanos qué obra tienes en mente. Te llamamos para concertar la visita y, después, te preparamos el presupuesto sin compromiso.</p>
+
+      <div class="quote__direct">
+        <a class="quote__channel" href={telHref} data-evento="click_to_call" data-ubicacion="cuerpo">
+          <Icon name="phone" size={22} />
+          <span><span class="label">Llámanos</span><span class="quote__channel-main">{site.phone.display}</span></span>
+        </a>
+        <a class="quote__channel" href={whatsappHref('es')} target="_blank" rel="noopener" data-evento="whatsapp_click" data-ubicacion="cuerpo">
+          <Icon name="whatsapp" size={22} />
+          <span><span class="label">Escríbenos</span><span class="quote__channel-main">WhatsApp</span></span>
+          <span class="sr-only"> (se abre en otra pestaña)</span>
+        </a>
+        <a class="quote__channel" href={mailHref} data-evento="email_click" data-ubicacion="cuerpo">
+          <Icon name="mail" size={22} />
+          <span><span class="label">Correo</span><span class="quote__channel-main quote__channel-main--s">{site.email}</span></span>
+        </a>
+      </div>
+
+      <p class="quote__office label">
+        <Icon name="pin" /> {site.address.street}, {site.address.locality}
+      </p>
+      <LiveStatus class="quote__status label" />
+    </div>
+
+    <form class="form" action="/api/presupuesto" method="post" enctype="multipart/form-data" novalidate data-form="presupuesto-portada">
+      <input type="hidden" name="form_id" value="presupuesto-portada" />
+      <input type="hidden" name="idioma" value="es" />
+      <input type="hidden" name="t" value={renderedAt} />
+      <div class="form__trap" aria-hidden="true">
+        <label>No rellenes este campo <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="form__grid">
+        <div class="field">
+          <label for="f-nombre" class="label">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" aria-describedby="f-nombre-err" />
+          <p class="field__error" id="f-nombre-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-telefono" class="label">Teléfono</label>
+          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required minlength="9" maxlength="25" pattern="[0-9+\(\)\s.\-]{9,25}" aria-describedby="f-telefono-err" />
+          <p class="field__error" id="f-telefono-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-email" class="label">Email <span class="field__opt">opcional</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="f-email-err f-email-hint" />
+          <p class="field__hint" id="f-email-hint">Si lo dejas, te enviamos una copia de la solicitud.</p>
+          <p class="field__error" id="f-email-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-municipio" class="label">Municipio de la obra</label>
+          <select id="f-municipio" name="municipio" required aria-describedby="f-municipio-err">
+            <option value="" selected disabled>Elige el municipio</option>
+            {municipios.map((m) => <option>{m}</option>)}
+            <option>Otro</option>
+          </select>
+          <p class="field__error" id="f-municipio-err" aria-live="polite"></p>
+        </div>
+        <div class="field field--full">
+          <label for="f-tipo" class="label">Tipo de obra</label>
+          <select id="f-tipo" name="servicio" required aria-describedby="f-tipo-err">
+            <option value="" selected disabled>¿Qué obra necesitas?</option>
+            {tipos.map((t) => <option>{t}</option>)}
+          </select>
+          <p class="field__error" id="f-tipo-err" aria-live="polite"></p>
+        </div>
+        <div class="field field--full">
+          <label for="f-mensaje" class="label">Cuéntanos la obra <span class="field__opt">opcional</span></label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" maxlength="4000" placeholder="Metros, estado actual, cuándo te gustaría empezar…"></textarea>
+        </div>
+        <div class="field field--full">
+          <span class="label" id="f-fotos-label">Fotos <span class="field__opt">opcional · hasta 6</span></span>
+          <label class="drop">
+            <Icon name="upload" size={22} />
+            <span class="drop__text" id="f-fotos-hint" data-drop-text>Añade fotos del espacio: nos ayudan a preparar la visita</span>
+            <input id="f-fotos" name="fotos" type="file" accept="image/*" multiple aria-labelledby="f-fotos-label" aria-describedby="f-fotos-hint" />
+          </label>
+          <ul class="drop__list" role="list" data-drop-list></ul>
+        </div>
+      </div>
+
+      <div class="form__consent">
+        <label class="check">
+          <input type="checkbox" name="consentimiento" value="si" required aria-describedby="f-consent-err" />
+          <span class="check__box" aria-hidden="true"><Icon name="check" size={14} /></span>
+          <span>
+            He leído la <SmartLink path="/politica-privacidad/">política de privacidad</SmartLink> y acepto que se usen mis datos para responder a mi solicitud.
+          </span>
+        </label>
+        <p class="field__error" id="f-consent-err" aria-live="polite"></p>
+        <p class="form__legal">
+          Responsable: {site.legalName ?? site.name}. Finalidad: atender tu solicitud de presupuesto. No cedemos tus datos a terceros.
+          Puedes acceder a ellos, rectificarlos o suprimirlos escribiendo a {site.email}.
+        </p>
+      </div>
+
+      <div class="form__submit">
+        <Button type="submit" variant="ink" size="l" icon="arrow-right" class="form__button">Enviar solicitud</Button>
+        <p class="form__note label">Te contestamos de lunes a viernes, de 7:30 a 15:30</p>
+      </div>
+
+      <div class="form__status" role="status" aria-live="polite" tabindex="-1" data-form-status></div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .quote { padding-block: var(--space-xl); }
+  .quote__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .quote__intro { position: sticky; top: calc(var(--header-h) + var(--space-m)); display: grid; gap: var(--space-m); }
+  .quote__title { font-size: var(--step-5); font-weight: 310; letter-spacing: -0.045em; line-height: 0.92; }
+  .quote__lead { font-size: var(--step-1); line-height: 1.4; color: var(--muted); max-width: 36ch; }
+  .quote__direct { display: grid; gap: 6px; }
+  .quote__channel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-m);
+    background: var(--cal-2);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color var(--dur) var(--ease-out);
+  }
+  .quote__channel > span { display: grid; gap: 0.2rem; min-width: 0; }
+  .quote__channel .label { color: var(--muted); }
+  .quote__channel-main { font-size: var(--step-1); letter-spacing: -0.01em; }
+  .quote__channel-main--s { font-size: var(--step-0); overflow-wrap: anywhere; }
+  @media (hover: hover) { .quote__channel:hover { background: var(--mares); } }
+  .quote__office, .quote__status { display: inline-flex; align-items: center; gap: 0.6em; color: var(--muted); }
+
+  /* Formulario */
+  .form {
+    display: grid;
+    gap: var(--space-m);
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    border-radius: var(--radius-l);
+    background: #fffdf8;
+    box-shadow: 0 1px 0 rgb(16 25 19 / 0.04), 0 30px 60px -40px rgb(16 25 19 / 0.35);
+  }
+  .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s) var(--space-m); }
+  .field { display: grid; gap: 0.45rem; align-content: start; }
+  .field--full { grid-column: 1 / -1; }
+  .field > .label { color: var(--muted); }
+  .field__opt { text-transform: none; letter-spacing: 0.02em; color: var(--muted); }
+  .field input:not([type='checkbox']):not([type='file']),
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgb(16 25 19 / 0.22);
+    border-radius: var(--radius-m);
+    background: var(--cal);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+    appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101913' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1.1rem;
+    padding-right: 2.6rem;
+  }
+  .field textarea { resize: vertical; min-height: 8rem; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: rgb(16 25 19 / 0.4); }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--verd);
+    box-shadow: 0 0 0 2px var(--verd);
+    background: #fffdf8;
+  }
+  .field [aria-invalid='true'] { border-color: #a3402c; box-shadow: 0 0 0 3px rgb(163 64 44 / 0.12); }
+  .field__error { color: #9a3a27; font-size: var(--step--1); min-height: 0; }
+  .field__error:empty { display: none; }
+  .field__hint { color: var(--muted); font-size: var(--step--1); }
+
+  .drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 64px;
+    padding: 1rem 1.1rem;
+    border: 1px dashed rgb(16 25 19 / 0.35);
+    border-radius: var(--radius-m);
+    background: var(--cal);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast);
+  }
+  .drop:hover, .drop.is-over { border-color: var(--verd); background: #fffdf8; }
+  .drop:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop__list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .drop__list :global(li) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--pill);
+    background: var(--cal-2);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+  }
+
+  .form__consent { display: grid; gap: 0.6rem; }
+  .check { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: start; cursor: pointer; font-size: var(--step--1); line-height: 1.5; }
+  .check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; }
+  .check__box {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 0.1em;
+    border: 1px solid rgb(16 25 19 / 0.4);
+    border-radius: 6px;
+    background: var(--cal);
+    color: transparent;
+    transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .check input:checked + .check__box { background: var(--verd); border-color: var(--verd); color: var(--cal); }
+  .check input:focus-visible + .check__box { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .check input[aria-invalid='true'] + .check__box { border-color: #a3402c; }
+  .check :global(a) { color: inherit; }
+  .form__legal { color: var(--muted); font-size: var(--step--2); line-height: 1.55; }
+
+  .form__submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+  .form__note { color: var(--muted); }
+  .form :global(.form__button[aria-busy='true']) { opacity: 0.7; pointer-events: none; }
+
+  .form__status:empty { display: none; }
+  .form__status {
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-m);
+    background: var(--cal-2);
+    font-size: var(--step-0);
+  }
+  .form__status[data-state='ok'] { background: rgb(45 90 70 / 0.12); }
+  .form__status[data-state='error'] { background: rgb(163 64 44 / 0.1); }
+  .form.is-sent .form__grid,
+  .form.is-sent .form__consent,
+  .form.is-sent .form__submit { display: none; }
+
+  @media (max-width: 1099px) {
+    .quote__inner { grid-template-columns: 1fr; gap: var(--space-l); }
+    .quote__intro { position: static; }
+  }
+  @media (max-width: 719px) {
+    .form__grid { grid-template-columns: 1fr; }
+  }
+</style>

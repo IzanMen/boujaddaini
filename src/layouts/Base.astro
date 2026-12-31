@@ -1,0 +1,69 @@
+---
+/**
+ * Layout de todas las páginas. Recibe la página de la arquitectura y saca de
+ * ella el title, la meta description, el canonical, el hreflang y el idioma:
+ * ninguna página los escribe a mano.
+ */
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+import Seo from '@/components/seo/Seo.astro';
+import Header from '@/components/layout/Header.astro';
+import Menu from '@/components/layout/Menu.astro';
+import Footer from '@/components/layout/Footer.astro';
+import ActionBar from '@/components/layout/ActionBar.astro';
+import Consent from '@/components/layout/Consent.astro';
+import ScrollBar from '@/components/layout/ScrollBar.astro';
+import { liveAlternates, type Page } from '@/lib/arquitectura';
+
+interface Props {
+  page: Page;
+  /** Ruta canónica (las plantillas, como el 404, no tienen ruta propia). */
+  path?: string | undefined;
+  jsonld?: object | undefined;
+  /** Destino de los botones de presupuesto: el formulario de la propia página si lo tiene. */
+  quoteHref?: string | undefined;
+  og?: { src: string; width: number; height: number; alt: string } | undefined;
+}
+
+const { page, path = page.path ?? '/', jsonld, quoteHref = '/contacto/', og } = Astro.props;
+---
+
+<!doctype html>
+<html lang={page.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <Font cssVariable="--font-fraunces" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-dm-mono" preload />
+    <Seo
+      title={page.title}
+      description={page.description}
+      path={path}
+      lang={page.lang}
+      alternates={liveAlternates(page.id)}
+      indexable={page.indexable}
+      image={og}
+      jsonld={jsonld}
+    />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header quoteHref={quoteHref} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <ActionBar quoteHref={quoteHref} />
+    <Menu quoteHref={quoteHref} />
+    <Consent />
+    <ScrollBar />
+    <script>
+      import '@/scripts/main';
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

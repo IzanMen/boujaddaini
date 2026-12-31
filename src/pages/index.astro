@@ -1,0 +1,52 @@
+---
+/**
+ * Portada (ES-01). Title, meta, H1 y el título de cada sección salen de la
+ * arquitectura; las secciones van en el orden exacto que fija y se omiten las
+ * que la versión 1 deja fuera (las guías, hasta que se publiquen).
+ */
+import Base from '@/layouts/Base.astro';
+import Hero from '@/components/home/Hero.astro';
+import Servicios from '@/components/home/Servicios.astro';
+import Perfiles from '@/components/home/Perfiles.astro';
+import Oficios from '@/components/home/Oficios.astro';
+import Proyectos from '@/components/home/Proyectos.astro';
+import Proceso from '@/components/home/Proceso.astro';
+import Opiniones from '@/components/home/Opiniones.astro';
+import Cobertura from '@/components/home/Cobertura.astro';
+import Nosotros from '@/components/home/Nosotros.astro';
+import Preguntas from '@/components/home/Preguntas.astro';
+import Presupuesto from '@/components/home/Presupuesto.astro';
+import { page } from '@/lib/arquitectura';
+import { graph, empresa, fundador, web, pagina, abs } from '@/lib/schema';
+
+const portada = page('ES-01');
+const sections = portada.sections ?? [];
+const title = (n: number) => {
+  const s = sections.find((x) => x.n === n);
+  if (!s) throw new Error(`La arquitectura de la portada no tiene la sección ${n}`);
+  return s.title;
+};
+const visible = (n: number) => !(sections.find((x) => x.n === n)?.v1 ?? '').startsWith('No sale');
+
+const og = { src: '/og/portada.jpg', width: 1200, height: 630, alt: 'Obras El Boujaddaini, empresa de reformas y construcción en Menorca' };
+const jsonld = graph(
+  empresa({ logo: abs('/logo-obras-el-boujaddaini.png'), images: [abs(og.src)] }),
+  fundador(),
+  web(portada.lang),
+  pagina({ path: '/', title: portada.title, description: portada.description ?? '', lang: portada.lang, image: abs(og.src) }),
+);
+---
+
+<Base page={portada} jsonld={jsonld} quoteHref="#presupuesto" og={og}>
+  <Hero h1={portada.h1} lines={['Empresa de reformas', 'y construcción', 'en Menorca']} quoteHref="#presupuesto" />
+  {visible(1) && <Servicios title={title(1)} />}
+  {visible(2) && <Perfiles title={title(2)} />}
+  {visible(3) && <Oficios title={title(3)} />}
+  {visible(4) && <Proyectos title={title(4)} />}
+  {visible(5) && <Proceso title={title(5)} />}
+  {visible(6) && <Opiniones title={title(6)} />}
+  {visible(7) && <Cobertura title={title(7)} />}
+  {visible(8) && <Nosotros title={title(8)} />}
+  {visible(10) && <Preguntas title={title(10)} />}
+  {visible(11) && <Presupuesto title={title(11)} />}
+</Base>

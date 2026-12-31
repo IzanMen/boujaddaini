@@ -1,0 +1,148 @@
+---
+/**
+ * 8 · Quiénes somos. El texto recoge lo que la empresa dice de sí misma en su
+ * web (gestión integral, oficios propios, comunicación de cada fase), sin años
+ * ni cifras que no haya confirmado.
+ */
+import { Picture } from 'astro:assets';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import Icon from '@/components/ui/Icon.astro';
+import LiveStatus from '@/components/ui/LiveStatus.astro';
+import { site, telHref } from '@/data/site';
+import { livePath } from '@/lib/arquitectura';
+import retrato from '@/assets/images/banco/jefe-de-obra-vivienda-reformada.jpg';
+import nave from '@/assets/images/obras/empresa-elboujaddaini-Editada.png';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const about = livePath('/sobre-nosotros/');
+---
+
+<section class="panel panel--cal about" id="nosotros" aria-labelledby="nosotros-title">
+  <div class="container about__inner">
+    <div class="about__media">
+      <figure class="about__main">
+        <Picture
+          src={retrato}
+          alt="Jefe de obra con ropa de trabajo en una vivienda reformada y luminosa"
+          widths={[420, 640, 860, 1100]}
+          sizes="(min-width: 1100px) 34vw, 92vw"
+          formats={['avif']} fallbackFormat="webp"
+          loading="lazy"
+        />
+      </figure>
+      <figure class="about__second">
+        <Picture
+          src={nave}
+          alt="Nave y furgonetas rotuladas de Obras El Boujaddaini"
+          widths={[360, 540, 720]}
+          sizes="(min-width: 1100px) 18vw, 50vw"
+          formats={['avif']} fallbackFormat="webp"
+          loading="lazy"
+        />
+        <figcaption class="label">Nuestra nave y nuestras furgonetas</figcaption>
+      </figure>
+    </div>
+
+    <div class="about__text">
+      <SectionHead title={title} id="nosotros-title" tone="light" />
+      <p class="about__lead">
+        Obras El Boujaddaini es una empresa de construcción y reformas de Es Castell. La dirige
+        <strong>{site.founder.name}</strong>, que coordina cada obra con un equipo propio de albañilería, piedra, pintura,
+        electricidad y fontanería.
+      </p>
+      <p class="about__body">
+        Nos ocupamos del proyecto, de los permisos y de todos los oficios, para que tengas un solo interlocutor. Conocemos
+        el clima de la isla, sus normas y su manera de construir, y lo tenemos en cuenta en cada decisión.
+      </p>
+
+      <dl class="about__facts">
+        <div>
+          <dt class="label">Oficina</dt>
+          <dd>{site.address.street}<br />{site.address.postalCode} {site.address.locality}</dd>
+        </div>
+        <div>
+          <dt class="label">Horario</dt>
+          <dd><LiveStatus /></dd>
+        </div>
+        <div>
+          <dt class="label">Idiomas</dt>
+          <dd>Español, English y Français</dd>
+        </div>
+        <div>
+          <dt class="label">Teléfono</dt>
+          <dd><a href={telHref} data-evento="click_to_call" data-ubicacion="cuerpo">{site.phone.display}</a></dd>
+        </div>
+      </dl>
+
+      {
+        about && (
+          <SmartLink path="/sobre-nosotros/" class="about__more label">
+            Conoce al equipo <Icon name="arrow-right" />
+          </SmartLink>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { padding-block: var(--space-xl); }
+  .about__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .about__media { position: relative; padding-bottom: var(--space-l); }
+  .about__main { aspect-ratio: 4 / 5; border-radius: var(--radius-l); overflow: hidden; max-width: 560px; }
+  .about__main :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .about__second {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(46%, 300px);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .about__second :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-m);
+    border: var(--frame) solid var(--cal);
+    box-sizing: content-box;
+    margin: calc(var(--frame) * -1);
+  }
+  .about__second figcaption { color: var(--muted); padding-left: 0.2rem; }
+
+  .about__text { display: grid; gap: var(--space-m); justify-items: start; }
+  .about__lead { font-size: var(--step-2); line-height: 1.22; letter-spacing: -0.015em; max-width: 30ch; }
+  .about__lead strong { font-weight: 450; }
+  .about__body { color: var(--muted); max-width: 52ch; }
+  .about__facts {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s) var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line-light);
+  }
+  .about__facts dt { color: var(--muted); margin-bottom: 0.35em; }
+  .about__facts dd { font-family: var(--font-mono); font-size: var(--step--1); line-height: 1.5; }
+  .about__facts a { color: inherit; }
+  .about__more { display: inline-flex; align-items: center; gap: 0.6em; color: var(--verd); }
+
+  @media (max-width: 1099px) {
+    .about__inner { grid-template-columns: 1fr; gap: var(--space-l); }
+    .about__main { max-width: none; aspect-ratio: 4 / 3.6; }
+    /* A todo el ancho, la persona queda a la derecha: la segunda foto, a la izquierda */
+    .about__second { right: auto; left: var(--space-s); }
+  }
+  @media (max-width: 719px) {
+    .about__facts { grid-template-columns: 1fr; }
+  }
+</style>

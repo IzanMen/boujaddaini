@@ -1,0 +1,14 @@
+# build
+dist/
+.astro/
+.vercel/
+# dependencias
+node_modules/
+# entorno
+.env
+.env.*
+!.env.example
+# sistema
+.DS_Store
+*.log
+__pycache__/

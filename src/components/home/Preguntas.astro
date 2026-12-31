@@ -1,0 +1,105 @@
+---
+/**
+ * 10 · Preguntas frecuentes. <details> nativo: accesible y sin JavaScript.
+ * Sin marcado FAQPage: Google ya no muestra ese resultado enriquecido para
+ * empresas, y las preguntas se entienden igual en el HTML.
+ */
+import SectionHead from '@/components/ui/SectionHead.astro';
+import Button from '@/components/ui/Button.astro';
+import { preguntas } from '@/data/portada';
+import { whatsappHref } from '@/data/site';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="preguntas-title">
+  <div class="container faq__inner">
+    <div class="faq__aside">
+      <SectionHead title={title} id="preguntas-title" />
+      <p class="faq__lead">¿No encuentras la respuesta? Escríbenos y te lo contamos.</p>
+      <Button href={whatsappHref('es')} variant="mares" iconStart="whatsapp" external data-evento="whatsapp_click" data-ubicacion="cuerpo">
+        Pregúntanos por WhatsApp
+      </Button>
+    </div>
+
+    <div class="faq__list">
+      {
+        preguntas.map((p, i) => (
+          <details class="qa" name="preguntas" open={i === 0}>
+            <summary class="qa__q">
+              <span>{p.q}</span>
+              <span class="qa__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="qa__a">
+              <p>{p.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { padding-block: var(--space-2xl) var(--space-xl); color: var(--cal); }
+  .faq__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .faq__aside { position: sticky; top: calc(var(--header-h) + var(--space-m)); display: grid; gap: var(--space-m); justify-items: start; }
+  .faq__lead { color: var(--pedra); font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
+
+  .faq__list { border-top: 1px solid var(--line-dark); }
+  .qa { border-bottom: 1px solid var(--line-dark); }
+  .qa__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: 44px;
+    padding-block: var(--space-m);
+    font-size: var(--step-2);
+    font-weight: 330;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .qa__q::-webkit-details-marker { display: none; }
+  @media (hover: hover) { .qa__q:hover { color: var(--mares); } }
+  .qa[open] .qa__q { color: var(--mares); }
+  .qa__icon { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
+  .qa__icon::before, .qa__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    transition: rotate var(--dur) var(--ease-out);
+  }
+  .qa__icon::after { rotate: 90deg; }
+  .qa[open] .qa__icon::after { rotate: 0deg; }
+  .qa__a { padding-bottom: var(--space-m); }
+  .qa__a p { color: var(--pedra); font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
+
+  /* Apertura suave donde el navegador lo permite */
+  @supports (interpolate-size: allow-keywords) {
+    .qa { interpolate-size: allow-keywords; }
+    .qa::details-content { height: 0; overflow: clip; transition: height var(--dur) var(--ease-out), content-visibility var(--dur) allow-discrete; }
+    .qa[open]::details-content { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qa::details-content { transition: none; }
+  }
+
+  @media (max-width: 1099px) {
+    .faq__inner { grid-template-columns: 1fr; gap: var(--space-l); }
+    .faq__aside { position: static; }
+  }
+</style>

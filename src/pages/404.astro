@@ -1,0 +1,37 @@
+---
+/**
+ * Página de error 404 (ES-54): un 404 real (el servidor devuelve el código 404)
+ * con los servicios más visitados y el contacto, para no perder la visita.
+ */
+import Base from '@/layouts/Base.astro';
+import PageIntro from '@/components/ui/PageIntro.astro';
+import Button from '@/components/ui/Button.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import { page } from '@/lib/arquitectura';
+import { servicios } from '@/data/servicios';
+import { whatsappHref } from '@/data/site';
+
+const p = page('ES-54');
+const masVisitados = ['/reformas-integrales-menorca/', '/construccion-viviendas-menorca/', '/reformas-banos-menorca/', '/pared-seca-menorca/']
+  .map((path) => servicios.find((s) => s.path === path))
+  .filter((s) => s !== undefined);
+---
+
+<Base page={p} path="/404/">
+  <PageIntro kicker="Error 404" title={p.h1}>
+    <p>Puede que la dirección haya cambiado con la nueva web. Estos son los servicios que más se consultan:</p>
+    <ul class="links" role="list">
+      {masVisitados.map((s) => <li><SmartLink path={s.path}>{s.name}</SmartLink></li>)}
+    </ul>
+    <div class="actions">
+      <Button href="/" variant="ink" icon="arrow-right">Ir al inicio</Button>
+      <Button href={whatsappHref('es')} variant="outline" iconStart="whatsapp" external>Pide presupuesto por WhatsApp</Button>
+    </div>
+  </PageIntro>
+</Base>
+
+<style>
+  .links { display: grid; gap: 0.3rem; font-size: var(--step-2); color: var(--ink); }
+  .links :global(a) { color: inherit; text-underline-offset: 0.2em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+</style>

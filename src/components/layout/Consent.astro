@@ -1,0 +1,87 @@
+---
+/**
+ * Aviso de cookies y carga de Google Tag Manager con el modo de consentimiento
+ * v2, como pide el estudio: todo denegado por defecto, «Rechazar» igual de
+ * visible que «Aceptar» en la primera capa y la elección guardada en el
+ * navegador. Modo básico: Tag Manager no se descarga hasta que se acepta.
+ * Solo se pinta si hay un contenedor configurado (PUBLIC_GTM_ID).
+ */
+import SmartLink from '@/components/ui/SmartLink.astro';
+
+const gtmId = import.meta.env.PUBLIC_GTM_ID as string | undefined;
+---
+
+{
+  gtmId && (
+    <div class="consent" data-consent data-gtm={gtmId} role="region" aria-label="Aviso de cookies" hidden>
+      <p class="consent__text">
+        Usamos cookies de analítica para saber qué páginas se visitan y mejorar la web. Solo se activan si las aceptas.{' '}
+        <SmartLink path="/politica-cookies/">Más información</SmartLink>
+      </p>
+      <div class="consent__actions">
+        <button type="button" class="consent__btn" data-consent-choice="denied">Rechazar</button>
+        <button type="button" class="consent__btn" data-consent-choice="granted">Aceptar</button>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .consent {
+    --focus-ring: var(--ink);
+    position: fixed;
+    left: var(--frame);
+    right: var(--frame);
+    bottom: max(var(--frame), env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-s);
+    border-radius: var(--radius-l);
+    background: var(--cal);
+    color: var(--ink);
+    box-shadow: 0 24px 60px -20px rgb(16 25 19 / 0.45);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+  .consent[hidden] { display: none; }
+  .consent__text :global(a) { color: inherit; }
+  .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .consent__btn {
+    min-height: 44px;
+    padding-inline: 1.4em;
+    border-radius: var(--pill);
+    border: 1px solid var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+  }
+  @media (hover: hover) { .consent__btn:hover { background: var(--ink); color: var(--cal); } }
+
+  /* En pantallas anchas, una barra de una línea centrada abajo: no tapa la
+     llamada principal de la cabecera */
+  @media (min-width: 720px) {
+    .consent {
+      left: 50%;
+      right: auto;
+      width: min(880px, calc(100% - 2 * var(--frame)));
+      translate: -50% 0;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-s);
+      padding: 10px 10px 10px var(--space-s);
+      border-radius: calc(var(--radius-l) + 6px);
+    }
+  }
+
+  /* Mientras no se ha elegido, la barra de contacto espera: no se montan */
+  :global(body:has([data-consent]:not([hidden])) [data-action-bar]) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+</style>

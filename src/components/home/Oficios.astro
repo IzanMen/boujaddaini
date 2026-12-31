@@ -1,0 +1,204 @@
+---
+/**
+ * 3 · Oficios tradicionales de Menorca: marés, pared seca y casas antiguas.
+ *
+ * Una frase que se ilumina palabra a palabra al bajar y una pared seca que se
+ * levanta hilada a hilada, piedra a piedra. Las dos son solo CSS (scroll
+ * driven animations); sin soporte o con «reducir movimiento», se ven quietas.
+ */
+import { Picture } from 'astro:assets';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { oficios } from '@/data/portada';
+import { livePath } from '@/lib/arquitectura';
+import { paredSeca } from '@/lib/pared-seca';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+const frase =
+  'En Menorca se construye con lo que da la isla: piedra, marés y cal. Son técnicas lentas, que no admiten atajos, y forman parte de nuestro oficio.';
+const palabras = frase.split(' ');
+
+const muro = paredSeca();
+---
+
+<section class="crafts" id="oficios" aria-labelledby="oficios-title">
+  <div class="container">
+    <SectionHead title={title} id="oficios-title" />
+
+    <p class="crafts__phrase">
+      {palabras.map((p, i) => <span style={`--w: ${(i / palabras.length).toFixed(3)}`}>{p} </span>)}
+    </p>
+  </div>
+
+  <svg class="crafts__wall" viewBox={muro.viewBox} preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
+    {muro.piedras.map((p) => <path d={p.d} pathLength="1" style={`--s:${p.s.toFixed(2)};--m:${p.m.toFixed(2)}`} />)}
+  </svg>
+
+  <div class="container">
+    <ul class="crafts__cards" role="list">
+      {
+        oficios.map((o, i) => {
+          const live = livePath(o.path);
+          return (
+            <li class="craft reveal" style={`--i: ${i}`}>
+              <div class="craft__media">
+                <Picture
+                  src={o.image}
+                  alt={o.alt}
+                  widths={[420, 640, 860, 1100]}
+                  sizes="(min-width: 1100px) 30vw, (min-width: 720px) 46vw, 92vw"
+                  formats={['avif']} fallbackFormat="webp"
+                  loading="lazy"
+                />
+                <span class="craft__chip label">{o.label}</span>
+              </div>
+              <h3 class="craft__title">
+                <SmartLink path={o.path} class="craft__link">{o.title}</SmartLink>
+              </h3>
+              <p class="craft__text">{o.text}</p>
+              {live && (
+                <span class="craft__more label" aria-hidden="true">
+                  Ver servicio <Icon name="arrow-right" />
+                </span>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+
+  </div>
+</section>
+
+<style>
+  .crafts { position: relative; padding-block: var(--space-2xl) var(--space-xl); color: var(--cal); }
+  .crafts :global(.head__title) { max-width: 20ch; }
+
+  /* Frase que se ilumina al bajar */
+  .crafts__phrase {
+    margin-top: var(--space-xl);
+    max-width: 32ch;
+    font-size: var(--step-3);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    font-weight: 320;
+    color: var(--cal);
+    view-timeline: --frase block;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .crafts__phrase span {
+        animation-name: word-on;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --frase;
+        animation-range: cover calc(18% + var(--w) * 30%) cover calc(24% + var(--w) * 30%);
+      }
+    }
+  }
+  @keyframes word-on {
+    from { color: rgb(243 238 229 / 0.4); }
+    to { color: var(--cal); }
+  }
+
+  /* La pared seca que se levanta */
+  /*
+   * Alto proporcional al ancho (1600 × 170) a partir de ~900 px; por debajo
+   * se queda en 96 px y se recorta por la derecha. El trazo escala con el
+   * dibujo: con vector-effect: non-scaling-stroke, Chrome calcula mal el
+   * pathLength al ampliar y las piedras quedan a medio dibujar.
+   */
+  .crafts__wall {
+    display: block;
+    width: 100%;
+    height: max(96px, 10.625vw);
+    margin-block: var(--space-xl) var(--space-l);
+    view-timeline: --muro block;
+  }
+  .crafts__wall path {
+    --o: var(--s);
+    fill: rgb(220 190 142 / 0.06);
+    stroke: var(--mares);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 1199px) {
+    .crafts__wall path { stroke-width: 1.7; }
+  }
+  /* En móvil solo se ve el primer tramo: se construye con su propio orden */
+  @media (max-width: 899px) {
+    .crafts__wall path { --o: var(--m); stroke-width: 2.1; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .crafts__wall path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        fill-opacity: 0;
+        animation-name: build;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --muro;
+        animation-range: cover calc(6% + var(--o) * 40%) cover calc(13% + var(--o) * 40%);
+      }
+    }
+  }
+  @keyframes build {
+    65% { fill-opacity: 0; }
+    to { stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+
+  .crafts__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-m);
+  }
+  .craft { position: relative; display: grid; gap: var(--space-s); align-content: start; }
+  .craft__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--ink-2);
+  }
+  .craft__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 1.2s var(--ease-out);
+  }
+  .craft__chip {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    padding: 0.5em 0.85em;
+    border-radius: var(--pill);
+    background: rgb(16 25 19 / 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--cal);
+  }
+  .craft__title { font-size: var(--step-2); font-weight: 330; line-height: 1.08; letter-spacing: -0.025em; color: var(--mares); }
+  .craft__link { color: inherit; text-decoration: none; }
+  /* Toda la tarjeta es clicable cuando hay enlace */
+  a.craft__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-l); }
+  .craft__text { color: var(--pedra); max-width: 40ch; }
+  .craft__more { display: inline-flex; align-items: center; gap: 0.6em; color: var(--cal); }
+  @media (hover: hover) {
+    .craft:has(a:hover) .craft__media :global(img) { scale: 1.05; }
+    .craft:has(a:hover) .craft__more { color: var(--mares); }
+  }
+
+  @media (max-width: 1099px) {
+    .crafts__cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 719px) {
+    .crafts__cards { grid-template-columns: 1fr; }
+    .craft__media { aspect-ratio: 4 / 3.4; }
+  }
+</style>

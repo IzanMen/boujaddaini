@@ -1,0 +1,65 @@
+---
+/**
+ * Hora de Es Castell y si la oficina está abierta, calculado con la hora de
+ * Menorca (Europe/Madrid) y el horario de la ficha maestra. Sin JavaScript se
+ * muestra el horario fijo; con JavaScript se actualiza cada minuto.
+ */
+import { site } from '@/data/site';
+
+interface Props {
+  class?: string;
+  /** Con la hora local delante: «Es Castell · 12:41 · Abierto ahora». */
+  clock?: boolean;
+  [key: `data-${string}`]: unknown;
+}
+const { class: className, clock = false, ...rest } = Astro.props;
+const fallback = `Lunes a viernes, de ${site.hours.opens.replace(/^0/, '')} a ${site.hours.closes}`;
+---
+
+<span
+  class:list={['live', className]}
+  data-live-status
+  data-clock={clock ? '' : undefined}
+  data-days={site.hours.days.join(',')}
+  data-opens={site.hours.opens}
+  data-closes={site.hours.closes}
+  data-tz={site.hours.timeZone}
+  {...rest}
+>
+  <span class="live__dot" aria-hidden="true"></span>
+  <span class="live__text">{fallback}</span>
+</span>
+
+<style>
+  .live { display: inline-flex; align-items: center; gap: 0.6em; }
+  .live__dot {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+    flex: none;
+  }
+  .live[data-open] .live__dot {
+    position: relative;
+    background: var(--ok);
+    opacity: 1;
+  }
+  /* El pulso es un anillo que escala y se desvanece: lo anima la GPU, sin
+     repintar la página en cada fotograma */
+  .live[data-open] .live__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgb(127 199 154 / 0.55);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live[data-open] .live__dot::after { animation: live-pulse 2.4s var(--ease-out) infinite; }
+  }
+  @keyframes live-pulse {
+    0% { opacity: 0.9; scale: 1; }
+    70%, 100% { opacity: 0; scale: 3.4; }
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+/**
+ * Botón en píldora. Es un enlace si recibe `href` y un <button> si no.
+ * Los atributos extra (data-evento, data-ubicacion, aria-*) pasan tal cual:
+ * así cada llamada, WhatsApp o presupuesto queda medido sin código aparte.
+ */
+import type { ComponentProps, HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+type IconName = ComponentProps<typeof Icon>['name'];
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'ink' | 'mares' | 'cal' | 'outline' | 'glass';
+  size?: 's' | 'm' | 'l';
+  icon?: IconName;
+  iconStart?: IconName;
+  external?: boolean;
+}
+
+const { href, type = 'button', variant = 'ink', size = 'm', icon, iconStart, external = false, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const extra = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener' } : {}) }
+  : { type };
+---
+
+<Tag class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...extra} {...rest}>
+  {iconStart && <Icon name={iconStart} class="btn__icon" />}
+  <span class="btn__text"><slot /></span>
+  {icon && <Icon name={icon} class="btn__icon btn__icon--end" />}
+  {external && <span class="sr-only"> (se abre en otra pestaña)</span>}
+</Tag>
+
+<style>
+  .btn {
+    --bg: var(--ink);
+    --fg: var(--cal);
+    --bd: transparent;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 44px;
+    padding: 0 1.35em;
+    border: 1px solid var(--bd);
+    border-radius: var(--pill);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out),
+      scale var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn--s { min-height: 40px; padding: 0 1.1em; font-size: var(--step--2); }
+  .btn--l { min-height: 54px; padding: 0 1.7em; }
+
+  .btn--ink { --bg: var(--ink); --fg: var(--cal); }
+  .btn--mares { --bg: var(--mares); --fg: var(--ink); }
+  .btn--cal { --bg: var(--cal); --fg: var(--ink); }
+  .btn--outline { --bg: transparent; --fg: currentColor; --bd: currentColor; }
+  .btn--glass {
+    --bg: rgb(16 25 19 / 0.55);
+    --fg: var(--cal);
+    --bd: rgb(243 238 229 / 0.16);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  /* Relleno que sube desde abajo al pasar el ratón */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--hover-bg, var(--verd));
+    translate: 0 101%;
+    transition: translate var(--dur) var(--ease-out);
+  }
+  .btn--mares { --hover-bg: var(--cal); }
+  .btn--cal { --hover-bg: var(--mares); }
+  .btn--outline { --hover-bg: var(--mares); }
+  .btn--glass { --hover-bg: var(--mares); }
+
+  @media (hover: hover) {
+    .btn:hover::before { translate: 0 0; }
+    .btn--ink:hover { color: var(--cal); }
+    .btn--mares:hover, .btn--cal:hover, .btn--glass:hover { color: var(--ink); }
+    .btn--outline:hover { color: var(--ink); border-color: var(--mares); }
+  }
+  .btn:active { scale: 0.97; }
+
+  .btn__icon { width: 1.15em; height: 1.15em; transition: translate var(--dur) var(--ease-out); }
+  @media (hover: hover) {
+    .btn:hover .btn__icon--end { translate: 0.15em -0.05em; }
+  }
+</style>

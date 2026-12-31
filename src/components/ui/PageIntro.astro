@@ -1,0 +1,27 @@
+---
+/**
+ * Cabecera sencilla para páginas de servicio de la web (404, agradecimiento):
+ * H1 de la arquitectura, entradilla y acciones.
+ */
+interface Props {
+  kicker: string;
+  title: string;
+}
+const { kicker, title } = Astro.props;
+---
+
+<section class="panel panel--cal intro">
+  <div class="container intro__inner">
+    <p class="label intro__kicker">{kicker}</p>
+    <h1 class="intro__title">{title}</h1>
+    <div class="intro__body"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .intro { margin-top: var(--frame); min-height: min(78svh, 820px); display: grid; align-items: end; }
+  .intro__inner { display: grid; gap: var(--space-m); padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-xl); }
+  .intro__kicker { color: var(--muted); }
+  .intro__title { font-size: var(--step-5); font-weight: 310; letter-spacing: -0.045em; line-height: 0.92; max-width: 14ch; }
+  .intro__body { display: grid; gap: var(--space-m); justify-items: start; max-width: 60ch; font-size: var(--step-1); line-height: 1.45; color: var(--muted); }
+</style>

@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://elboujaddaini.com/pared-seca-menorca/#servicio",
+      "name": "Pared seca y forros de piedra en Menorca",
+      "serviceType": "Construcción y reparación de pared seca (paret seca)",
+      "description": "Construcción y reparación de muros de pared seca y forros de piedra natural con la técnica tradicional de Menorca.",
+      "provider": { "@id": "https://elboujaddaini.com/#empresa" },
+      "areaServed": { "@type": "AdministrativeArea", "name": "Menorca" },
+      "availableLanguage": ["es", "en", "fr"],
+      "url": "https://elboujaddaini.com/pared-seca-menorca/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://elboujaddaini.com/pared-seca-menorca/#pagina",
+      "url": "https://elboujaddaini.com/pared-seca-menorca/",
+      "name": "Pared seca en Menorca | Construcción y reparación de muros",
+      "inLanguage": "es",
+      "isPartOf": { "@id": "https://elboujaddaini.com/#web" },
+      "about": { "@id": "https://elboujaddaini.com/pared-seca-menorca/#servicio" },
+      "breadcrumb": { "@id": "https://elboujaddaini.com/pared-seca-menorca/#migas" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://elboujaddaini.com/pared-seca-menorca/#migas",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://elboujaddaini.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Pared seca y forros de piedra" }
+      ]
+    }
+  ]
+}

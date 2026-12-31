@@ -1,0 +1,15 @@
+# robots.txt — elboujaddaini.com
+# Un solo grupo para todos los rastreadores: si se crea un grupo con nombre propio
+# (p. ej. "User-agent: Googlebot"), ese rastreador ignora las reglas de "*".
+# Buscadores y asistentes de IA (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User,
+# PerplexityBot, GPTBot, Google-Extended) quedan permitidos por defecto.
+# Para excluir solo el entrenamiento de modelos, añadir al final:
+#   User-agent: GPTBot
+#   Disallow: /
+User-agent: *
+# Solo si la web es WordPress:
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /*?s=
+
+Sitemap: https://elboujaddaini.com/sitemap_index.xml

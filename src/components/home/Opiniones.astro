@@ -1,0 +1,97 @@
+---
+/**
+ * 6 · Opiniones de clientes: las reseñas reales de la ficha de Google
+ * (src/data/portada.ts), copiadas tal cual y enlazadas a la ficha. No se marcan
+ * con datos estructurados: Google no muestra estrellas de reseñas propias.
+ */
+import SectionHead from '@/components/ui/SectionHead.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { opiniones } from '@/data/portada';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="panel panel--mares reviews" aria-labelledby="opiniones-title">
+  <div class="container">
+    <SectionHead title={title} id="opiniones-title" tone="light" intro="Lo que cuentan en Google quienes ya han hecho obra con nosotros.">
+      <div class="reviews__actions">
+        <Button href={site.social.google} variant="ink" size="m" icon="arrow-up-right" external data-evento="ver_opiniones" data-ubicacion="cuerpo">
+          Ver en Google
+        </Button>
+        <a class="reviews__link label" href={site.social.google} target="_blank" rel="noopener">
+          Dejar una opinión <Icon name="arrow-up-right" /><span class="sr-only"> (se abre en otra pestaña)</span>
+        </a>
+      </div>
+    </SectionHead>
+
+    <ul class="reviews__list" role="list">
+      {
+        opiniones.map((o) => (
+          <li class="review reveal">
+            <p class="review__stars" role="img" aria-label={`${o.stars} de 5 estrellas`}>
+              {Array.from({ length: 5 }, (_, i) => <span class:list={['review__star', { 'is-off': i >= o.stars }]}>★</span>)}
+            </p>
+            <blockquote class="review__text">
+              <p>{o.text}</p>
+            </blockquote>
+            <p class="review__who">
+              <span class="review__name">{o.author}</span>
+              <span class="review__meta label">
+                <Icon name="google-color" size={14} class="review__g" /><span>{o.work ?? 'Reseña de Google'}</span>
+              </span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reviews { padding-block: var(--space-xl); }
+  .reviews__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); }
+  .reviews__link { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; color: var(--ink); }
+
+  /* Columnas tipo muro: cada reseña con su largo natural */
+  .reviews__list { columns: 3 18rem; column-gap: var(--space-xs); margin-top: var(--space-l); }
+  .review {
+    break-inside: avoid;
+    display: grid;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xs);
+    padding: var(--space-m);
+    border-radius: var(--radius-l);
+    background: rgb(243 238 229 / 0.6);
+  }
+  .review__stars { display: flex; gap: 0.15em; color: var(--ink); font-size: 0.95rem; }
+  .review__star.is-off { opacity: 0.25; }
+  .review__text p { font-size: var(--step-1); line-height: 1.42; }
+  .review__who { display: grid; gap: 0.3rem; padding-top: var(--space-xs); border-top: 1px solid rgb(16 25 19 / 0.15); }
+  .review__name { font-weight: 450; }
+  .review__meta { display: flex; align-items: center; gap: 0.55em; line-height: 1; color: var(--muted); }
+  /* Las mayúsculas monoespaciadas no tienen rabos: se centra con la altura de mayúscula */
+  .review__meta span { padding-top: 0.08em; }
+  .review__g { flex: none; }
+
+  @media (max-width: 719px) {
+    .reviews__list {
+      columns: auto;
+      display: flex;
+      align-items: start;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0 var(--gutter) var(--space-2xs);
+      scrollbar-width: none;
+    }
+    .reviews__list::-webkit-scrollbar { display: none; }
+    .review { flex: 0 0 min(84vw, 22rem); margin: 0; scroll-snap-align: start; }
+  }
+</style>

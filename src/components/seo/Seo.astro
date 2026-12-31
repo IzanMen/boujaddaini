@@ -1,0 +1,76 @@
+---
+/**
+ * Etiquetas de <head> de cada página: title, meta description, canonical,
+ * robots, hreflang, Open Graph, iconos y JSON-LD.
+ *
+ * - El canonical apunta siempre a la propia URL (https, sin www, con barra).
+ * - hreflang solo entre versiones publicadas, recíproco, con x-default en
+ *   español; una página sin traducción solo lleva su canonical.
+ * - PUBLIC_NOINDEX=true (entorno de pruebas) fuerza noindex en todo.
+ */
+import { site } from '@/data/site';
+import { abs } from '@/lib/schema';
+import type { Lang } from '@/lib/arquitectura';
+
+interface Props {
+  title: string;
+  description?: string | null | undefined;
+  path: string;
+  lang: Lang;
+  alternates?: Partial<Record<Lang, string>> | undefined;
+  indexable?: boolean | undefined;
+  image?: { src: string; width: number; height: number; alt: string } | undefined;
+  jsonld?: object | undefined;
+}
+
+const { title, description, path, lang, alternates = {}, indexable = true, image, jsonld } = Astro.props;
+const noindexEnv = import.meta.env.PUBLIC_NOINDEX === 'true';
+const robots = !indexable || noindexEnv ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const canonical = abs(path);
+const alts = Object.entries(alternates) as [Lang, string][];
+const OG_LOCALE: Record<Lang, string> = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR' };
+const json = jsonld ? JSON.stringify(jsonld).replace(/</g, '\\u003c') : null;
+---
+
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<meta name="robots" content={robots} />
+{indexable && <link rel="canonical" href={canonical} />}
+{
+  indexable && alts.length > 1 && (
+    <>
+      {alts.map(([l, p]) => <link rel="alternate" hreflang={l} href={abs(p)} />)}
+      <link rel="alternate" hreflang="x-default" href={abs(alternates.es ?? path)} />
+    </>
+  )
+}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={OG_LOCALE[lang]} />
+{alts.filter(([l]) => l !== lang).map(([l]) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+{indexable && <meta property="og:url" content={canonical} />}
+<meta property="og:title" content={title} />
+{description && <meta property="og:description" content={description} />}
+{
+  image && (
+    <>
+      <meta property="og:image" content={abs(image.src)} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}
+
+<meta name="theme-color" content={site.themeColor} />
+<meta name="color-scheme" content="light dark" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+{json && <script type="application/ld+json" set:html={json} />}

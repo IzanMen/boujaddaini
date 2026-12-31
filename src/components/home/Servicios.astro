@@ -1,0 +1,140 @@
+---
+/**
+ * 1 · Servicios de reformas y construcción. Seis familias de servicios en un
+ * acordeón (<details> nativo): se ve el conjunto de un vistazo y cada familia
+ * se abre para ver sus servicios. Los enlaces están siempre en el HTML, así
+ * que Google los rastrea aunque el grupo esté cerrado.
+ */
+import SectionHead from '@/components/ui/SectionHead.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { gruposServicios } from '@/data/servicios';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const count = (n: number) => (n === 1 ? '1 servicio' : `${n} servicios`);
+---
+
+<section class="services" id="servicios" aria-labelledby="servicios-title">
+  <div class="container">
+    <SectionHead
+      title={title}
+      id="servicios-title"
+      intro="Somos una empresa de obras y reformas en Menorca. Hacemos desde la reforma integral de una casa hasta la obra nueva, y coordinamos todos los oficios que necesita cada obra."
+    />
+
+    <div class="services__list">
+      {
+        gruposServicios.map((g, i) => (
+          <details class="family" name="servicios" open={i === 0}>
+            <summary class="family__head">
+              <span class="family__name">{g.label}</span>
+              <span class="family__count label">{count(g.items.length)}</span>
+              <span class="family__icon" aria-hidden="true"></span>
+            </summary>
+            <ul class="family__items" role="list">
+              {g.items.map((s) => (
+                <li>
+                  <SmartLink path={s.path} class="svc">
+                    <span class="svc__name">
+                      {s.name}
+                      <Icon name="arrow-up-right" class="svc__arrow" />
+                    </span>
+                    <span class="svc__summary">{s.summary}</span>
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { padding-block: var(--space-2xl) var(--space-xl); color: var(--cal); }
+  .services__list { margin-top: var(--space-xl); border-top: 1px solid var(--line-dark); }
+
+  .family { border-bottom: 1px solid var(--line-dark); }
+  .family__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-m);
+    min-height: 44px;
+    padding-block: var(--space-m);
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .family__head::-webkit-details-marker { display: none; }
+  .family__name {
+    font-size: var(--step-3);
+    font-weight: 320;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    transition: translate var(--dur) var(--ease-out);
+  }
+  .family__count { color: var(--pedra); white-space: nowrap; }
+  .family__icon { position: relative; width: 1.25rem; height: 1.25rem; }
+  .family__icon::before, .family__icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    transition: rotate var(--dur) var(--ease-out);
+  }
+  .family__icon::after { rotate: 90deg; }
+  .family[open] .family__icon::after { rotate: 0deg; }
+  .family[open] .family__head { color: var(--mares); }
+  @media (hover: hover) {
+    .family__head:hover { color: var(--mares); }
+    .family__head:hover .family__name { translate: 0.4rem 0; }
+  }
+
+  .family__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-s) var(--space-l);
+    padding: 0 0 var(--space-l);
+  }
+  .svc { display: grid; gap: 0.35rem; padding-top: var(--space-s); border-top: 1px solid var(--line-dark); color: inherit; text-decoration: none; }
+  .svc__name {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .svc__summary { font-size: var(--step--1); line-height: 1.5; color: var(--pedra); max-width: 38ch; }
+  .svc__arrow { flex: none; width: 1.1rem; height: 1.1rem; color: var(--mares); transition: translate var(--dur) var(--ease-out); }
+  .svc.is-pending .svc__arrow { display: none; }
+  a.svc:focus-visible { outline-offset: 6px; }
+  @media (hover: hover) {
+    a.svc:hover .svc__name { color: var(--mares); }
+    a.svc:hover .svc__arrow { translate: 0.15rem -0.15rem; }
+  }
+
+  /* Apertura suave donde el navegador lo permite */
+  @supports (interpolate-size: allow-keywords) {
+    .family { interpolate-size: allow-keywords; }
+    .family::details-content { height: 0; overflow: clip; transition: height var(--dur-slow) var(--ease-out), content-visibility var(--dur-slow) allow-discrete; }
+    .family[open]::details-content { height: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .family::details-content { transition: none; }
+  }
+
+  @media (max-width: 719px) {
+    .family__head { grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem var(--space-s); }
+    .family__count { grid-row: 2; }
+    .family__icon { grid-row: 1 / span 2; grid-column: 2; }
+  }
+</style>

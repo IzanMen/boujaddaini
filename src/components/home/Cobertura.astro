@@ -1,0 +1,153 @@
+---
+/**
+ * 7 · Trabajamos en toda Menorca. Mapa con el contorno real de la isla
+ * (IGN) y los ocho municipios; Es Castell, donde está la oficina, destacado. Las páginas de zona aún no están
+ * publicadas: los municipios se citan como texto (incluido Es Migjorn Gran,
+ * que no tiene página propia).
+ */
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { municipios } from '@/data/portada';
+import { ISLA, LIMITES, MUNICIPIOS, MENORCA_VIEWBOX, TOWN_POINTS } from '@/data/menorca-mapa';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const OFICINA = 'Es Castell';
+// Etiquetas a la izquierda o a la derecha del punto para que no se pisen
+const labelSide: Record<string, 'l' | 'r'> = { 'Maó': 'l', 'Es Castell': 'r', 'Sant Lluís': 'l', Ciutadella: 'r', Alaior: 'r', 'Es Mercadal': 'r', 'Es Migjorn Gran': 'l', Ferreries: 'l' };
+---
+
+<section class="coverage" aria-labelledby="cobertura-title" data-coverage data-pausable>
+  <div class="container coverage__inner">
+    <div class="coverage__text">
+      <SectionHead title={title} id="cobertura-title" />
+      <p class="coverage__lead">
+        La oficina está en Es Castell, al lado de Maó y de Sant Lluís, y trabajamos en los ocho municipios de la isla:
+        también hacemos reformas en Es Migjorn Gran, en Ferreries y en las urbanizaciones de la costa.
+      </p>
+      <ul class="coverage__list" role="list">
+        {
+          municipios.map((m) => (
+            <li>
+              <span class="town" data-town={m}>
+                <span class="town__dot" aria-hidden="true"></span>
+                {m}
+                {m === 'Es Castell' && <span class="town__office label">Oficina</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <address class="coverage__address label">{site.address.street} · {site.address.postalCode} {site.address.locality}</address>
+    </div>
+
+    <figure class="coverage__map">
+      <svg viewBox={MENORCA_VIEWBOX} role="img" aria-labelledby="mapa-titulo" focusable="false">
+        <title id="mapa-titulo">Mapa de Menorca con sus ocho municipios; la oficina está en Es Castell</title>
+        <defs>
+          <clipPath id="mapa-isla"><path d={ISLA} /></clipPath>
+          <pattern id="mapa-trama" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <path d="M0 0V12" stroke="rgb(220 190 142 / 0.12)" stroke-width="1" />
+          </pattern>
+        </defs>
+        <path class="map__island" d={ISLA} />
+        <path class="map__hatch" d={ISLA} fill="url(#mapa-trama)" />
+        <g clip-path="url(#mapa-isla)">
+          {Object.entries(MUNICIPIOS).map(([m, d]) => <path class="map__muni" data-town={m} d={d} />)}
+        </g>
+        <path class="map__borders" d={LIMITES} />
+        <path class="map__coast" d={ISLA} />
+        {
+          municipios.map((m) => {
+            const [x, y] = TOWN_POINTS[m] ?? [0, 0];
+            const side = labelSide[m] ?? 'r';
+            const office = m === OFICINA;
+            return (
+              <g class:list={['map__town', { 'map__town--office': office }]} data-town={m} transform={`translate(${x} ${y})`}>
+                {office && <circle class="map__pulse" r="10" />}
+                {office && <circle class="map__pulse map__pulse--2" r="10" />}
+                <circle r={office ? 9 : 6} />
+                <text x={side === 'r' ? (office ? 18 : 14) : -14} y="5" text-anchor={side === 'r' ? 'start' : 'end'}>{m}</text>
+              </g>
+            );
+          })
+        }
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .coverage { padding-block: var(--space-2xl) var(--space-xl); color: var(--cal); }
+  .coverage__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-l);
+    align-items: center;
+  }
+  .coverage__text { display: grid; gap: var(--space-m); }
+  .coverage__lead { font-size: var(--step-1); line-height: 1.4; max-width: 40ch; }
+  .coverage__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-m); border-top: 1px solid var(--line-dark); }
+  .coverage__list li { border-bottom: 1px solid var(--line-dark); }
+  .town {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-height: 48px;
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+    transition: color var(--dur) var(--ease-out);
+  }
+  .town__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--mares); transition: background-color var(--dur) var(--ease-out); }
+  .town__office { margin-left: auto; color: var(--mares); }
+  .town.is-on { color: var(--mares); }
+  .town.is-on .town__dot { background: var(--mares); }
+  .coverage__address { color: var(--pedra); font-style: normal; }
+
+  .coverage__map { position: relative; display: grid; gap: var(--space-s); }
+  .coverage__map svg { width: 100%; height: auto; overflow: visible; }
+  .map__island { fill: var(--ink-2); }
+  .map__muni { fill: transparent; transition: fill var(--dur) var(--ease-out); }
+  .map__muni.is-on { fill: rgb(220 190 142 / 0.16); }
+  .map__borders { fill: none; stroke: rgb(220 190 142 / 0.32); stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+  .map__coast { fill: none; stroke: var(--mares); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .map__town circle:not(.map__pulse) { fill: var(--ink); stroke: var(--mares); stroke-width: 1.5; transition: r var(--dur) var(--ease-out), fill var(--dur) var(--ease-out); }
+  .map__town text {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--pedra);
+    transition: fill var(--dur) var(--ease-out);
+    paint-order: stroke;
+    stroke: var(--ink-2);
+    stroke-width: 5px;
+  }
+  .map__town.is-on circle:not(.map__pulse) { fill: var(--mares); r: 9px; }
+  .map__town.is-on text { fill: var(--cal); }
+  .map__town--office circle:not(.map__pulse) { fill: var(--mares); }
+  .map__town--office text { fill: var(--mares); font-weight: 500; }
+  .map__pulse { fill: none; stroke: var(--mares); stroke-width: 1.5; opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .map__pulse { animation: map-pulse 3s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+    .map__pulse--2 { animation-delay: 1.5s; }
+  }
+  .coverage[data-paused] .map__pulse { animation-play-state: paused; }
+  @keyframes map-pulse {
+    0% { opacity: 0.9; scale: 1; }
+    100% { opacity: 0; scale: 4.2; }
+  }
+
+  /* El rótulo de Es Castell, en la punta este, sale del dibujo: se le deja sitio */
+  @media (max-width: 1099px) {
+    .coverage__inner { grid-template-columns: 1fr; }
+    .coverage__map svg { width: 94%; }
+  }
+  @media (max-width: 719px) {
+    .coverage__list { grid-template-columns: 1fr; }
+    .coverage__map svg { width: 86%; }
+    .map__town text { font-size: 26px; }
+  }
+</style>

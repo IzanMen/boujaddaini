@@ -1,0 +1,230 @@
+---
+/**
+ * Pie de página de la arquitectura: nombre, dirección y teléfono idénticos a la
+ * ficha de Google, horario, idiomas, servicios, zonas, enlaces de empresa,
+ * legales y perfiles oficiales. Los destinos sin publicar van como texto.
+ */
+import { Picture } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import SmartLink from '@/components/ui/SmartLink.astro';
+import LiveStatus from '@/components/ui/LiveStatus.astro';
+import { servicios } from '@/data/servicios';
+import { municipios } from '@/data/portada';
+import { site, telHref, whatsappHref, mailHref } from '@/data/site';
+import atardecer from '@/assets/images/banco/binibeca-atardecer.jpg';
+
+const year = new Date().getFullYear();
+const marca = [...'El Boujaddaini'];
+---
+
+<footer class="footer">
+  <div class="footer__panel">
+    <Picture
+      src={atardecer}
+      alt=""
+      class="footer__bg"
+      widths={[640, 960, 1440, 1920, 2400]}
+      sizes="100vw"
+      formats={['avif']} fallbackFormat="webp"
+      loading="lazy"
+    />
+    <div class="footer__shade" aria-hidden="true"></div>
+
+    <div class="footer__content container">
+      <p class="footer__wordmark">
+        <span class="sr-only">El Boujaddaini</span>
+        <span class="footer__letters" aria-hidden="true">
+          {marca.map((c, i) => <span class="footer__letter" style={`--k: ${(i / (marca.length - 1)).toFixed(3)}`}>{c === ' ' ? '\u00a0' : c}</span>)}
+        </span>
+      </p>
+
+      <div class="footer__grid">
+        <section class="footer__col" aria-labelledby="f-contacto">
+          <h2 class="label footer__h" id="f-contacto">Contacto</h2>
+          <address class="footer__address">
+            <strong>{site.name}</strong><br />
+            {site.address.street}<br />
+            {site.address.postalCode} {site.address.locality}, {site.address.island}
+          </address>
+          <ul role="list" class="footer__list">
+            <li><a href={telHref} data-evento="click_to_call" data-ubicacion="pie"><Icon name="phone" /> {site.phone.display}</a></li>
+            <li><a href={whatsappHref('es')} target="_blank" rel="noopener" data-evento="whatsapp_click" data-ubicacion="pie"><Icon name="whatsapp" /> WhatsApp<span class="sr-only"> (se abre en otra pestaña)</span></a></li>
+            <li><a href={mailHref} data-evento="email_click" data-ubicacion="pie"><Icon name="mail" /> {site.email}</a></li>
+          </ul>
+          <p class="footer__meta">Lunes a viernes, de 7:30 a 15:30<br />Atendemos en español, inglés y francés</p>
+        </section>
+
+        <section class="footer__col footer__col--wide" aria-labelledby="f-servicios">
+          <h2 class="label footer__h" id="f-servicios">Servicios</h2>
+          <ul role="list" class="footer__list footer__list--cols">
+            {servicios.map((s) => <li><SmartLink path={s.path}>{s.name}</SmartLink></li>)}
+          </ul>
+        </section>
+
+        <section class="footer__col" aria-labelledby="f-empresa">
+          <h2 class="label footer__h" id="f-empresa">Empresa</h2>
+          <ul role="list" class="footer__list">
+            <li><SmartLink path="/proyectos/">Proyectos</SmartLink></li>
+            <li><SmartLink path="/sobre-nosotros/">Sobre nosotros</SmartLink></li>
+            <li><SmartLink path="/contacto/">Contacto</SmartLink></li>
+          </ul>
+          <h2 class="label footer__h footer__h--gap" id="f-zonas">Zonas</h2>
+          <p class="footer__zones">{municipios.join(' · ')}</p>
+          <h2 class="label footer__h footer__h--gap">Síguenos</h2>
+          <ul role="list" class="footer__social">
+            <li><a href={site.social.instagram} target="_blank" rel="noopener me" aria-label="Instagram (se abre en otra pestaña)"><Icon name="instagram" size={20} /></a></li>
+            <li><a href={site.social.facebook} target="_blank" rel="noopener me" aria-label="Facebook (se abre en otra pestaña)"><Icon name="facebook" size={20} /></a></li>
+            <li><a href={site.social.google} target="_blank" rel="noopener me" aria-label="Ficha de Google (se abre en otra pestaña)"><Icon name="google" size={20} /></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom container">
+    <p>© {year} {site.legalName ?? site.name}{site.taxId ? ` · CIF ${site.taxId}` : ''}</p>
+    <ul role="list" class="footer__legal">
+      <li><SmartLink path="/aviso-legal/">Aviso legal</SmartLink></li>
+      <li><SmartLink path="/politica-privacidad/">Privacidad</SmartLink></li>
+      <li><SmartLink path="/politica-cookies/">Cookies</SmartLink></li>
+      <li><button type="button" class="footer__cookies" data-consent-open hidden>Preferencias de cookies</button></li>
+    </ul>
+    <LiveStatus clock class="footer__live" />
+  </div>
+</footer>
+
+<style>
+  .footer { margin-top: var(--frame); padding-bottom: calc(var(--frame) + env(safe-area-inset-bottom)); color: var(--cal); }
+  .footer__panel {
+    position: relative;
+    margin-inline: var(--frame);
+    border-radius: var(--radius-xl);
+    overflow: clip;
+    isolation: isolate;
+    min-height: min(92svh, 980px);
+    display: grid;
+    background: var(--ink-2);
+  }
+  .footer__bg, .footer__bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .footer__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(16 25 19 / 0.82) 0%, rgb(16 25 19 / 0.25) 38%, rgb(16 25 19 / 0.55) 62%, rgb(16 25 19 / 0.94) 100%);
+  }
+  .footer__content {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-xl);
+    padding-block: var(--space-l) var(--space-l);
+  }
+
+  .footer__wordmark {
+    /* Cabe siempre en el ancho: la palabra mide unas 5,75 veces su cuerpo */
+    font-size: min(clamp(3.4rem, 1rem + 15.2vw, 17.5rem), calc((100vw - 2 * var(--frame) - 2 * var(--gutter)) / 5.75));
+    font-weight: 300;
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    color: var(--mares);
+    white-space: nowrap;
+    margin-left: -0.04em;
+    view-timeline: --marca block;
+  }
+  .footer__letters { display: block; }
+  .footer__letter { display: inline-block; transform-origin: 50% 85%; }
+  /* Las letras aparecen una tras otra al llegar al pie: suben, crecen y se
+     encienden (como el titular del pie de Dwell). Solo CSS; sin soporte o con
+     «reducir movimiento», el nombre está quieto. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer__letter {
+        animation-name: letter-in;
+        animation-timing-function: var(--ease-out);
+        animation-fill-mode: both;
+        animation-timeline: --marca;
+        animation-range: cover calc(4% + var(--k) * 22%) cover calc(26% + var(--k) * 22%);
+      }
+    }
+  }
+  @keyframes letter-in {
+    from { opacity: 0; translate: 0 0.32em; scale: 0.86; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--space-l);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    line-height: 1.6;
+  }
+  .footer__h { color: var(--mares); margin-bottom: 1em; }
+  .footer__h--gap { margin-top: var(--space-m); }
+  .footer__address { font-style: normal; margin-bottom: 1em; }
+  .footer__address strong { font-weight: 500; }
+  .footer__list { display: grid; gap: 0.25em; }
+  .footer__list--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-m); }
+  .footer__list a, .footer__list :global(span) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .footer__list a { text-decoration: underline; text-decoration-color: rgb(243 238 229 / 0.25); }
+  @media (hover: hover) { .footer__list a:hover { color: var(--mares); text-decoration-color: currentColor; } }
+  .footer__list :global(.is-pending) { opacity: 0.6; }
+  .footer__meta { margin-top: 1em; color: var(--pedra); }
+  .footer__zones { color: var(--pedra); }
+  .footer__social { display: flex; gap: 0.4rem; }
+  .footer__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgb(243 238 229 / 0.25);
+    color: inherit;
+    transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+  }
+  @media (hover: hover) { .footer__social a:hover { background: var(--mares); color: var(--ink); border-color: var(--mares); } }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-m);
+    min-height: 64px;
+    padding-block: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pedra);
+  }
+  .footer__legal { display: flex; flex-wrap: wrap; gap: 0.4em 1.6em; margin-left: auto; }
+  .footer__legal a, .footer__cookies { color: inherit; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; letter-spacing: inherit; text-transform: inherit; font: inherit; }
+  @media (hover: hover) { .footer__legal a:hover, .footer__cookies:hover { color: var(--cal); } }
+  .footer__live { color: var(--cal); }
+
+  @media (max-width: 1099px) {
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+    .footer__col--wide { grid-column: 1 / -1; grid-row: 1; }
+  }
+  @media (max-width: 719px) {
+    .footer__grid { grid-template-columns: 1fr; }
+    .footer__list--cols { grid-template-columns: 1fr; }
+    .footer__legal { margin-left: 0; }
+    .footer__bottom { padding-bottom: calc(var(--space-xs) + 64px); }
+  }
+</style>

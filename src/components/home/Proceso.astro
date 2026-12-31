@@ -1,0 +1,146 @@
+---
+/**
+ * 5 · Cómo trabajamos. Los cuatro pasos son los que la empresa describe en su
+ * web, más el calendario de la isla. La línea de la izquierda une los puntos y
+ * se rellena al bajar: cada tramo avanza cuando pasa por el 55 % de la
+ * pantalla y cada punto se enciende al llegar (solo CSS).
+ */
+import { Picture } from 'astro:assets';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { proceso } from '@/data/portada';
+import planos from '@/assets/images/banco/revision-planos-obra.jpg';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<section class="process" aria-labelledby="proceso-title">
+  <div class="container process__inner">
+    <div class="process__aside">
+      <SectionHead
+        title={title}
+        id="proceso-title"
+        intro="Sabrás qué se va a hacer, cuánto cuesta y en qué fase está tu obra en cada momento."
+      />
+      <figure class="process__figure">
+        <Picture
+          src={planos}
+          alt="Revisión del plano de una obra en una vivienda en reforma"
+          widths={[420, 640, 860]}
+          sizes="(min-width: 1100px) 32vw, 92vw"
+          formats={['avif']} fallbackFormat="webp"
+          loading="lazy"
+        />
+        <figcaption class="label">Plan de obra</figcaption>
+      </figure>
+    </div>
+
+    <ol class="process__steps" role="list">
+      {
+        [...proceso, { title: 'Calendario de la isla', text: 'En julio y agosto, Ciutadella, Alaior y Es Mercadal no permiten la maquinaria pesada y otros municipios limitan los trabajos ruidosos. Planificamos las obras grandes de octubre a mayo para que la tuya no se pare.' }].map((p, i, all) => (
+          <li class="step">
+            <span class="step__dot" aria-hidden="true"></span>
+            {i < all.length - 1 && <span class="step__seg" aria-hidden="true"></span>}
+            <h3 class="step__title">{p.title}</h3>
+            <p class="step__text">{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process { padding-block: var(--space-2xl) var(--space-xl); color: var(--cal); }
+  .process__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .process__aside { position: sticky; top: calc(var(--header-h) + var(--space-m)); display: grid; gap: var(--space-l); }
+  .process__figure { position: relative; aspect-ratio: 5 / 4; border-radius: var(--radius-l); overflow: hidden; max-width: 520px; }
+  .process__figure :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .process__figure figcaption {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.5em 0.85em;
+    border-radius: var(--pill);
+    background: rgb(16 25 19 / 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .process__steps { --rail: clamp(2.5rem, 5vw, 4.5rem); --dot: 13px; }
+  .step {
+    position: relative;
+    /* Centro del punto: a media altura de la primera línea del título */
+    --c: calc(var(--space-m) + var(--step-3) * 0.51);
+    padding: var(--space-m) 0 var(--space-l) var(--rail);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .step:last-child { border-bottom: 0; }
+  .step__dot {
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--rail) / 2 - var(--dot) / 2);
+    top: calc(var(--c) - var(--dot) / 2);
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    border: 1.5px solid var(--mares);
+    background: var(--mares);
+  }
+  /* Tramo hasta el punto siguiente: mide lo mismo que el paso */
+  .step__seg {
+    position: absolute;
+    left: calc(var(--rail) / 2 - 0.5px);
+    top: var(--c);
+    width: 1px;
+    height: 100%;
+    background: var(--line-dark);
+    view-timeline: --tramo block;
+  }
+  .step__seg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--mares);
+    transform-origin: top;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .step__seg::after {
+        animation-name: grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --tramo;
+        /* De cuando su inicio cruza el 55 % de la pantalla a cuando lo cruza su final */
+        animation-range: cover 45vh cover calc(100% - 55vh);
+      }
+      .step__dot {
+        animation-name: light;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover calc(45vh - var(--dot) / 2) cover calc(45vh + var(--dot) / 2);
+      }
+    }
+  }
+  @keyframes grow { from { scale: 1 0; } to { scale: 1 1; } }
+  @keyframes light {
+    from { background: var(--ink); scale: 0.8; }
+    to { background: var(--mares); scale: 1; }
+  }
+  .step__title { font-size: var(--step-3); font-weight: 320; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: var(--space-xs); }
+  .step__text { color: var(--pedra); max-width: 44ch; font-size: var(--step-1); line-height: 1.4; }
+
+  @media (max-width: 1099px) {
+    .process__inner { grid-template-columns: 1fr; gap: var(--space-l); }
+    .process__aside { position: static; }
+    .process__figure { max-width: none; aspect-ratio: 16 / 9; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+/**
+ * Enlace que solo existe si su destino está publicado.
+ *
+ * La arquitectura sale por tandas: mientras una página no se publica, sus
+ * enlaces se muestran como texto normal. Así la web nunca enlaza a un 404 y,
+ * el día que se publica la página, todos sus enlaces aparecen solos.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { livePath } from '@/lib/arquitectura';
+
+interface Props extends HTMLAttributes<'a'> {
+  path: string;
+  /** Etiqueta para el caso sin enlace (por defecto, <span>). */
+  fallback?: 'span' | 'div' | 'p';
+  /** Ancla dentro del destino (#seccion). */
+  hash?: string;
+}
+const { path, fallback = 'span', hash, class: className, ...rest } = Astro.props;
+const live = livePath(path);
+const Fallback = fallback;
+---
+
+{
+  live ? (
+    <a href={live + (hash ?? '')} class:list={[className]} {...rest}><slot /></a>
+  ) : (
+    <Fallback class:list={[className, 'is-pending']}><slot /></Fallback>
+  )
+}
