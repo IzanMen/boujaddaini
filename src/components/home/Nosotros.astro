@@ -139,8 +139,18 @@ const about = livePath('/sobre-nosotros/');
   @media (max-width: 1099px) {
     .about__inner { grid-template-columns: 1fr; gap: var(--space-l); }
     .about__main { max-width: none; aspect-ratio: 4 / 3.6; }
-    /* A todo el ancho, la persona queda a la derecha: la segunda foto, a la izquierda */
-    .about__second { right: auto; left: var(--space-s); }
+    /* A todo el ancho, la persona queda a la derecha: la segunda foto va a la
+       izquierda, solapando la esquina pero dentro del flujo, así su pie de foto
+       tiene sitio debajo y no pisa nada */
+    .about__media { padding-bottom: 0; }
+    .about__second {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: min(58%, 320px);
+      margin: calc(var(--space-xl) * -1) 0 0 var(--space-s);
+    }
+    .about__second figcaption { padding-left: var(--frame); }
   }
   @media (max-width: 719px) {
     .about__facts { grid-template-columns: 1fr; }
