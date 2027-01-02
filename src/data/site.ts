@@ -59,7 +59,7 @@ export const site = {
   },
 
   /** Color de la barra del navegador en móvil (tinta). */
-  themeColor: '#101913',
+  themeColor: '#0b1f2a',
 } as const;
 
 export const whatsappHref = (lang: keyof typeof site.whatsapp.message = 'es') =>

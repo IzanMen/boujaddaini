@@ -20,7 +20,7 @@ const { title } = Astro.props;
     <div class="faq__aside">
       <SectionHead title={title} id="preguntas-title" />
       <p class="faq__lead">¿No encuentras la respuesta? Escríbenos y te lo contamos.</p>
-      <Button href={whatsappHref('es')} variant="mares" iconStart="whatsapp" external data-evento="whatsapp_click" data-ubicacion="cuerpo">
+      <Button href={whatsappHref('es')} variant="celeste" iconStart="whatsapp" external data-evento="whatsapp_click" data-ubicacion="cuerpo">
         Pregúntanos por WhatsApp
       </Button>
     </div>
@@ -52,7 +52,7 @@ const { title } = Astro.props;
     align-items: start;
   }
   .faq__aside { position: sticky; top: calc(var(--header-h) + var(--space-m)); display: grid; gap: var(--space-m); justify-items: start; }
-  .faq__lead { color: var(--pedra); font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
+  .faq__lead { color: var(--bruma); font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
 
   .faq__list { border-top: 1px solid var(--line-dark); }
   .qa { border-bottom: 1px solid var(--line-dark); }
@@ -72,8 +72,8 @@ const { title } = Astro.props;
     transition: color var(--dur) var(--ease-out);
   }
   .qa__q::-webkit-details-marker { display: none; }
-  @media (hover: hover) { .qa__q:hover { color: var(--mares); } }
-  .qa[open] .qa__q { color: var(--mares); }
+  @media (hover: hover) { .qa__q:hover { color: var(--celeste); } }
+  .qa[open] .qa__q { color: var(--celeste); }
   .qa__icon { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
   .qa__icon::before, .qa__icon::after {
     content: '';
@@ -86,7 +86,7 @@ const { title } = Astro.props;
   .qa__icon::after { rotate: 90deg; }
   .qa[open] .qa__icon::after { rotate: 0deg; }
   .qa__a { padding-bottom: var(--space-m); }
-  .qa__a p { color: var(--pedra); font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
+  .qa__a p { color: var(--bruma); font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
 
   /* Apertura suave donde el navegador lo permite */
   @supports (interpolate-size: allow-keywords) {

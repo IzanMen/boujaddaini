@@ -69,7 +69,7 @@ const { title } = Astro.props;
     bottom: 1rem;
     padding: 0.5em 0.85em;
     border-radius: var(--pill);
-    background: rgb(16 25 19 / 0.55);
+    background: rgb(11 31 42 / 0.55);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -91,8 +91,8 @@ const { title } = Astro.props;
     width: var(--dot);
     height: var(--dot);
     border-radius: 50%;
-    border: 1.5px solid var(--mares);
-    background: var(--mares);
+    border: 1.5px solid var(--celeste);
+    background: var(--celeste);
   }
   /* Tramo hasta el punto siguiente: mide lo mismo que el paso */
   .step__seg {
@@ -108,7 +108,7 @@ const { title } = Astro.props;
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--mares);
+    background: var(--celeste);
     transform-origin: top;
   }
   @supports (animation-timeline: view()) {
@@ -133,10 +133,10 @@ const { title } = Astro.props;
   @keyframes grow { from { scale: 1 0; } to { scale: 1 1; } }
   @keyframes light {
     from { background: var(--ink); scale: 0.8; }
-    to { background: var(--mares); scale: 1; }
+    to { background: var(--celeste); scale: 1; }
   }
   .step__title { font-size: var(--step-3); font-weight: 320; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: var(--space-xs); }
-  .step__text { color: var(--pedra); max-width: 44ch; font-size: var(--step-1); line-height: 1.4; }
+  .step__text { color: var(--bruma); max-width: 44ch; font-size: var(--step-1); line-height: 1.4; }
 
   @media (max-width: 1099px) {
     .process__inner { grid-template-columns: 1fr; gap: var(--space-l); }

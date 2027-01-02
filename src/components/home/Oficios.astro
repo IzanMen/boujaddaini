@@ -102,7 +102,7 @@ const muro = paredSeca();
     }
   }
   @keyframes word-on {
-    from { color: rgb(243 238 229 / 0.4); }
+    from { color: rgb(244 247 250 / 0.4); }
     to { color: var(--cal); }
   }
 
@@ -122,8 +122,8 @@ const muro = paredSeca();
   }
   .crafts__wall path {
     --o: var(--s);
-    fill: rgb(220 190 142 / 0.06);
-    stroke: var(--mares);
+    fill: rgb(124 192 223 / 0.06);
+    stroke: var(--celeste);
     stroke-width: 1.25;
     stroke-linejoin: round;
   }
@@ -178,20 +178,20 @@ const muro = paredSeca();
     top: 1rem;
     padding: 0.5em 0.85em;
     border-radius: var(--pill);
-    background: rgb(16 25 19 / 0.55);
+    background: rgb(11 31 42 / 0.55);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: var(--cal);
   }
-  .craft__title { font-size: var(--step-2); font-weight: 330; line-height: 1.08; letter-spacing: -0.025em; color: var(--mares); }
+  .craft__title { font-size: var(--step-2); font-weight: 330; line-height: 1.08; letter-spacing: -0.025em; color: var(--celeste); }
   .craft__link { color: inherit; text-decoration: none; }
   /* Toda la tarjeta es clicable cuando hay enlace */
   a.craft__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-l); }
-  .craft__text { color: var(--pedra); max-width: 40ch; }
+  .craft__text { color: var(--bruma); max-width: 40ch; }
   .craft__more { display: inline-flex; align-items: center; gap: 0.6em; color: var(--cal); }
   @media (hover: hover) {
     .craft:has(a:hover) .craft__media :global(img) { scale: 1.05; }
-    .craft:has(a:hover) .craft__more { color: var(--mares); }
+    .craft:has(a:hover) .craft__more { color: var(--celeste); }
   }
 
   @media (max-width: 1099px) {

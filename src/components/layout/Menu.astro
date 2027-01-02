@@ -88,7 +88,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
 
 <style>
   .menu {
-    --focus-ring: var(--ink);
+    --focus-ring: #fff;
     position: fixed;
     inset: var(--frame);
     width: auto;
@@ -99,8 +99,8 @@ const { quoteHref = '/contacto/' } = Astro.props;
     padding: 0;
     border: 0;
     border-radius: var(--radius-xl);
-    background: var(--mares);
-    color: var(--ink);
+    background: var(--azul);
+    color: #fff;
     overflow: auto;
     overscroll-behavior: contain;
     opacity: 1;
@@ -119,11 +119,11 @@ const { quoteHref = '/contacto/' } = Astro.props;
     .menu[open] { opacity: 0; clip-path: inset(0 0 100% 0 round var(--radius-xl)); }
   }
   .menu::backdrop {
-    background: rgb(16 25 19 / 0.6);
+    background: rgb(11 31 42 / 0.6);
     transition: background-color var(--dur) var(--ease-out), display var(--dur) allow-discrete, overlay var(--dur) allow-discrete;
   }
-  .menu:not([open])::backdrop { background: rgb(16 25 19 / 0); }
-  @starting-style { .menu[open]::backdrop { background: rgb(16 25 19 / 0); } }
+  .menu:not([open])::backdrop { background: rgb(11 31 42 / 0); }
+  @starting-style { .menu[open]::backdrop { background: rgb(11 31 42 / 0); } }
   @media (prefers-reduced-motion: reduce) {
     .menu, .menu::backdrop { transition: none; }
   }
@@ -137,7 +137,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
     justify-content: space-between;
     height: var(--header-h);
     padding-inline: calc(var(--gutter) - var(--frame)) calc(var(--gutter) - var(--frame) - 8px);
-    background: linear-gradient(var(--mares) 60%, rgb(220 190 142 / 0));
+    background: linear-gradient(var(--azul) 60%, rgb(10 106 146 / 0));
   }
   .menu__logo { font-size: clamp(14px, 0.9rem + 0.2vw, 17px); text-decoration: none; color: inherit; }
   .menu__close {
@@ -199,7 +199,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
     gap: 0.6em;
     padding: 0.55em 0.85em;
     border-radius: var(--pill);
-    background: rgb(16 25 19 / 0.5);
+    background: rgb(11 31 42 / 0.5);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -229,7 +229,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
     gap: var(--space-s) var(--space-l);
   }
-  .menu__group-label { margin-bottom: 0.7em; padding-bottom: 0.6em; border-bottom: 1px solid rgb(16 25 19 / 0.2); }
+  .menu__group-label { margin-bottom: 0.7em; padding-bottom: 0.6em; border-bottom: 1px solid rgb(255 255 255 / 0.24); }
   .menu__group ul { display: grid; gap: 0.15em; }
   .menu__link {
     display: inline-block;
@@ -241,7 +241,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
     color: inherit;
     transition: translate var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
   }
-  @media (hover: hover) { a.menu__link:hover { translate: 0.35em 0; color: var(--verd); } }
+  @media (hover: hover) { a.menu__link:hover { translate: 0.35em 0; color: var(--celeste); } }
   .menu__link.is-pending { opacity: 0.5; }
 
   .menu__contact {
@@ -251,12 +251,12 @@ const { quoteHref = '/contacto/' } = Astro.props;
     align-items: center;
     gap: var(--space-2xs) var(--space-m);
     padding-top: var(--space-s);
-    border-top: 1px solid rgb(16 25 19 / 0.2);
+    border-top: 1px solid rgb(255 255 255 / 0.24);
     font-family: var(--font-mono);
     font-size: var(--step--1);
   }
   .menu__contact-item { display: inline-flex; align-items: center; gap: 0.55em; min-height: 44px; color: inherit; text-decoration: none; }
-  a.menu__contact-item { text-decoration: underline; text-decoration-color: rgb(16 25 19 / 0.3); }
+  a.menu__contact-item { text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); }
 
   /* Entrada escalonada de los enlaces */
   @media (prefers-reduced-motion: no-preference) {

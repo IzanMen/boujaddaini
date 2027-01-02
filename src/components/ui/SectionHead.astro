@@ -8,7 +8,7 @@ interface Props {
   title: string;
   id: string;
   intro?: string;
-  tone?: 'dark' | 'light';
+  tone?: 'dark' | 'light' | 'brand';
   class?: string;
 }
 const { title, id, intro, tone = 'dark', class: className } = Astro.props;
@@ -38,7 +38,10 @@ const { title, id, intro, tone = 'dark', class: className } = Astro.props;
     max-width: 42ch;
   }
 
-  .head--dark .head__title { color: var(--mares); }
+  .head--dark .head__title { color: var(--celeste); }
   .head--dark .head__intro { color: var(--cal); }
   .head--light .head__intro { color: var(--muted); }
+  /* Sobre el azul de marca */
+  .head--brand .head__title { color: #fff; }
+  .head--brand .head__intro { color: rgb(255 255 255 / 0.86); }
 </style>

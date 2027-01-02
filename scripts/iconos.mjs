@@ -16,9 +16,9 @@ await png(180).toFile(out('apple-touch-icon.png'));
 await png(192).toFile(out('icon-192.png'));
 await png(512).toFile(out('icon-512.png'));
 await png(512).toFile(out('logo-obras-el-boujaddaini.png'));
-// Maskable: el símbolo dentro de la zona segura (80 %) sobre fondo de tinta
+// Maskable: el símbolo dentro de la zona segura (80 %) sobre el azul de marca
 const inner = await png(400).toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: '#101913' } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: '#0a6a92' } })
   .composite([{ input: inner, gravity: 'center' }])
   .png({ compressionLevel: 9 })
   .toFile(out('icon-maskable-512.png'));

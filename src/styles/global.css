@@ -1,9 +1,11 @@
 /*
  * Sistema de diseño de Obras El Boujaddaini.
  *
- * Paleta tomada de los materiales de la isla: la tinta del verde de las
- * persianas en sombra, la cal de las fachadas, el marès y la piedra de la paret
- * seca. Todas las combinaciones de texto superan el contraste AA de WCAG 2.2.
+ * Paleta de la marca: el azul del logo, de la web anterior y de las
+ * furgonetas (#0A6A92), un azul marino muy oscuro derivado de él para los
+ * fondos oscuros, el gris azulado claro de su web para los fondos claros y su
+ * naranja como acento mínimo (solo el anillo de foco). Todas las combinaciones
+ * de texto superan el contraste AA de WCAG 2.2.
  *
  * Capas: los componentes de Astro van sin capa, así que siempre ganan a estas.
  */
@@ -27,23 +29,22 @@
 @layer tokens {
   :root {
     /* Color */
-    --ink: #101913;
-    --ink-2: #172219;
-    --ink-3: #223026;
-    --cal: #f3eee5;
-    --cal-2: #e8e1d3;
-    --mares: #dcbe8e;
-    --mares-2: #c8a46a;
-    --mares-ink: #7a5826;
-    --verd: #2d5a46;
-    --verd-2: #3b6e56;
-    --pedra: #a7a193;
-    --muted: #474e47;
-    --line-dark: rgb(220 190 142 / 0.18);
-    --line-light: rgb(16 25 19 / 0.12);
+    --ink: #0b1f2a;        /* azul marino casi negro: fondo oscuro y texto */
+    --ink-2: #0f2a38;
+    --ink-3: #163a4c;
+    --cal: #f4f7fa;        /* gris azulado claro: fondo claro */
+    --cal-2: #e6edf4;
+    --azul: #0a6a92;       /* azul de marca: botones, iconos y enlaces sobre claro */
+    --azul-2: #08506f;
+    --celeste: #7cc0df;    /* azul claro: acento sobre fondo oscuro */
+    --celeste-2: #5aa9cc;
+    --bruma: #9fb4c1;      /* texto secundario sobre oscuro */
+    --muted: #4a5b66;      /* texto secundario sobre claro */
+    --line-dark: rgb(124 192 223 / 0.18);
+    --line-light: rgb(11 31 42 / 0.12);
     --ok: #7fc79a;
-    --focus: #e7a948;
-    /* Anillo de foco: ámbar sobre fondo oscuro, tinta sobre fondo claro (3:1) */
+    --focus: #f28f16;      /* naranja de la marca */
+    /* Anillo de foco: naranja sobre fondo oscuro, tinta sobre claro, blanco sobre azul */
     --focus-ring: var(--focus);
 
     /* Tipografía */
@@ -126,7 +127,7 @@
   }
   p, li, dd { text-wrap: pretty; }
 
-  ::selection { background: var(--mares); color: var(--ink); }
+  ::selection { background: var(--celeste); color: var(--ink); }
 
   :focus-visible {
     outline: 2px solid var(--focus-ring);
@@ -145,7 +146,7 @@
     translate: -50% -200%;
     padding: 0.8rem 1.2rem;
     border-radius: var(--pill);
-    background: var(--mares);
+    background: var(--celeste);
     color: var(--ink);
     font: 500 var(--step--1) / 1 var(--font-mono);
     letter-spacing: 0.06em;
@@ -192,7 +193,7 @@
   }
   .panel + .panel, .panel + .open, .open + .panel { margin-top: var(--frame); }
   .panel--cal { background: var(--cal); color: var(--ink); --focus-ring: var(--ink); }
-  .panel--mares { background: var(--mares); color: var(--ink); --focus-ring: var(--ink); }
+  .panel--azul { background: var(--azul); color: #fff; --focus-ring: #fff; }
   .panel--ink { background: var(--ink-2); color: var(--cal); }
 
   /*

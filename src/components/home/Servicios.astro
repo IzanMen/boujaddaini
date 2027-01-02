@@ -78,7 +78,7 @@ const count = (n: number) => (n === 1 ? '1 servicio' : `${n} servicios`);
     letter-spacing: -0.03em;
     transition: translate var(--dur) var(--ease-out);
   }
-  .family__count { color: var(--pedra); white-space: nowrap; }
+  .family__count { color: var(--bruma); white-space: nowrap; }
   .family__icon { position: relative; width: 1.25rem; height: 1.25rem; }
   .family__icon::before, .family__icon::after {
     content: '';
@@ -90,9 +90,9 @@ const count = (n: number) => (n === 1 ? '1 servicio' : `${n} servicios`);
   }
   .family__icon::after { rotate: 90deg; }
   .family[open] .family__icon::after { rotate: 0deg; }
-  .family[open] .family__head { color: var(--mares); }
+  .family[open] .family__head { color: var(--celeste); }
   @media (hover: hover) {
-    .family__head:hover { color: var(--mares); }
+    .family__head:hover { color: var(--celeste); }
     .family__head:hover .family__name { translate: 0.4rem 0; }
   }
 
@@ -113,12 +113,12 @@ const count = (n: number) => (n === 1 ? '1 servicio' : `${n} servicios`);
     letter-spacing: -0.015em;
     transition: color var(--dur) var(--ease-out);
   }
-  .svc__summary { font-size: var(--step--1); line-height: 1.5; color: var(--pedra); max-width: 38ch; }
-  .svc__arrow { flex: none; width: 1.1rem; height: 1.1rem; color: var(--mares); transition: translate var(--dur) var(--ease-out); }
+  .svc__summary { font-size: var(--step--1); line-height: 1.5; color: var(--bruma); max-width: 38ch; }
+  .svc__arrow { flex: none; width: 1.1rem; height: 1.1rem; color: var(--celeste); transition: translate var(--dur) var(--ease-out); }
   .svc.is-pending .svc__arrow { display: none; }
   a.svc:focus-visible { outline-offset: 6px; }
   @media (hover: hover) {
-    a.svc:hover .svc__name { color: var(--mares); }
+    a.svc:hover .svc__name { color: var(--celeste); }
     a.svc:hover .svc__arrow { translate: 0.15rem -0.15rem; }
   }
 

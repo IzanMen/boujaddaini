@@ -49,7 +49,7 @@ const labelSide: Record<string, 'l' | 'r'> = { 'Maó': 'l', 'Es Castell': 'r', '
         <defs>
           <clipPath id="mapa-isla"><path d={ISLA} /></clipPath>
           <pattern id="mapa-trama" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-            <path d="M0 0V12" stroke="rgb(220 190 142 / 0.12)" stroke-width="1" />
+            <path d="M0 0V12" stroke="rgb(124 192 223 / 0.12)" stroke-width="1" />
           </pattern>
         </defs>
         <path class="map__island" d={ISLA} />
@@ -100,36 +100,36 @@ const labelSide: Record<string, 'l' | 'r'> = { 'Maó': 'l', 'Es Castell': 'r', '
     letter-spacing: -0.01em;
     transition: color var(--dur) var(--ease-out);
   }
-  .town__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--mares); transition: background-color var(--dur) var(--ease-out); }
-  .town__office { margin-left: auto; color: var(--mares); }
-  .town.is-on { color: var(--mares); }
-  .town.is-on .town__dot { background: var(--mares); }
-  .coverage__address { color: var(--pedra); font-style: normal; }
+  .town__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--celeste); transition: background-color var(--dur) var(--ease-out); }
+  .town__office { margin-left: auto; color: var(--celeste); }
+  .town.is-on { color: var(--celeste); }
+  .town.is-on .town__dot { background: var(--celeste); }
+  .coverage__address { color: var(--bruma); font-style: normal; }
 
   .coverage__map { position: relative; display: grid; gap: var(--space-s); }
   .coverage__map svg { width: 100%; height: auto; overflow: visible; }
   .map__island { fill: var(--ink-2); }
   .map__muni { fill: transparent; transition: fill var(--dur) var(--ease-out); }
-  .map__muni.is-on { fill: rgb(220 190 142 / 0.16); }
-  .map__borders { fill: none; stroke: rgb(220 190 142 / 0.32); stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
-  .map__coast { fill: none; stroke: var(--mares); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .map__town circle:not(.map__pulse) { fill: var(--ink); stroke: var(--mares); stroke-width: 1.5; transition: r var(--dur) var(--ease-out), fill var(--dur) var(--ease-out); }
+  .map__muni.is-on { fill: rgb(124 192 223 / 0.16); }
+  .map__borders { fill: none; stroke: rgb(124 192 223 / 0.32); stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+  .map__coast { fill: none; stroke: var(--celeste); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .map__town circle:not(.map__pulse) { fill: var(--ink); stroke: var(--celeste); stroke-width: 1.5; transition: r var(--dur) var(--ease-out), fill var(--dur) var(--ease-out); }
   .map__town text {
     font-family: var(--font-mono);
     font-size: 17px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    fill: var(--pedra);
+    fill: var(--bruma);
     transition: fill var(--dur) var(--ease-out);
     paint-order: stroke;
     stroke: var(--ink-2);
     stroke-width: 5px;
   }
-  .map__town.is-on circle:not(.map__pulse) { fill: var(--mares); r: 9px; }
+  .map__town.is-on circle:not(.map__pulse) { fill: var(--celeste); r: 9px; }
   .map__town.is-on text { fill: var(--cal); }
-  .map__town--office circle:not(.map__pulse) { fill: var(--mares); }
-  .map__town--office text { fill: var(--mares); font-weight: 500; }
-  .map__pulse { fill: none; stroke: var(--mares); stroke-width: 1.5; opacity: 0; }
+  .map__town--office circle:not(.map__pulse) { fill: var(--celeste); }
+  .map__town--office text { fill: var(--celeste); font-weight: 500; }
+  .map__pulse { fill: none; stroke: var(--celeste); stroke-width: 1.5; opacity: 0; }
   @media (prefers-reduced-motion: no-preference) {
     .map__pulse { animation: map-pulse 3s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
     .map__pulse--2 { animation-delay: 1.5s; }

@@ -34,7 +34,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
       <a class="header__phone" href={telHref} aria-label={`Llamar al ${site.phone.display}`} data-evento="click_to_call" data-ubicacion="cabecera">
         {site.phone.display}
       </a>
-      <Button href={quoteHref} variant="ink" size="s" class="header__cta" data-evento="cta_presupuesto" data-ubicacion="cabecera">
+      <Button href={quoteHref} variant="azul" size="s" class="header__cta" data-evento="cta_presupuesto" data-ubicacion="cabecera">
         Pide presupuesto
       </Button>
       <button type="button" class="header__menu" data-menu-open aria-controls="menu" aria-expanded="false">
@@ -78,12 +78,14 @@ const { quoteHref = '/contacto/' } = Astro.props;
 
   /* Al bajar: barra flotante translúcida */
   .header[data-scrolled] { color: var(--cal); --focus-ring: var(--focus); }
+  /* Sobre la cabecera clara, el logotipo va en el azul de marca */
+  .header:not([data-scrolled]) .header__logo { color: var(--azul); }
   .header[data-scrolled] .header__inner {
     height: 58px;
     margin-top: 6px;
     max-width: min(1120px, 100%);
-    background: rgb(16 25 19 / 0.72);
-    border-color: rgb(243 238 229 / 0.1);
+    background: rgb(11 31 42 / 0.72);
+    border-color: rgb(244 247 250 / 0.1);
     backdrop-filter: blur(18px) saturate(1.3);
     -webkit-backdrop-filter: blur(18px) saturate(1.3);
   }
@@ -138,7 +140,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
     padding: 0.6rem 0.4rem;
     font-variant-numeric: tabular-nums;
   }
-  .header[data-scrolled] .header__cta { --bg: var(--mares); --fg: var(--ink); --hover-bg: var(--cal); }
+  .header[data-scrolled] .header__cta { --bg: var(--celeste); --fg: var(--ink); --hover-bg: var(--cal); }
 
   .header__menu {
     display: grid;
@@ -153,7 +155,7 @@ const { quoteHref = '/contacto/' } = Astro.props;
   .header__menu svg { width: 22px; height: 22px; }
   @media (hover: hover) {
     .header__menu:hover { background: var(--ink); color: var(--cal); border-color: var(--ink); }
-    .header[data-scrolled] .header__menu:hover { background: var(--mares); color: var(--ink); border-color: var(--mares); }
+    .header[data-scrolled] .header__menu:hover { background: var(--celeste); color: var(--ink); border-color: var(--celeste); }
   }
 
   @media (max-width: 1099px) {

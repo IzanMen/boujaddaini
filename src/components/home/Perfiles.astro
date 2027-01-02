@@ -62,7 +62,7 @@ const { title } = Astro.props;
     background: var(--cal-2);
     transition: background-color var(--dur) var(--ease-out), translate var(--dur) var(--ease-out);
   }
-  .profile__icon { width: 2.4rem; height: 2.4rem; color: var(--verd); stroke-width: 1.2; }
+  .profile__icon { width: 2.4rem; height: 2.4rem; color: var(--azul); stroke-width: 1.2; }
   .profile__title {
     /* Siempre dos líneas de alto: las tarjetas quedan alineadas */
     min-height: 2.2em;
@@ -77,9 +77,9 @@ const { title } = Astro.props;
   /* Toda la tarjeta es clicable cuando hay enlace */
   .profile__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .profile__text { align-self: end; color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
-  .profile__arrow { position: absolute; top: var(--space-m); right: var(--space-s); width: 1.2rem; height: 1.2rem; color: var(--verd); transition: translate var(--dur) var(--ease-out); }
+  .profile__arrow { position: absolute; top: var(--space-m); right: var(--space-s); width: 1.2rem; height: 1.2rem; color: var(--azul); transition: translate var(--dur) var(--ease-out); }
   @media (hover: hover) {
-    .profile--link:hover { background: var(--mares); }
+    .profile--link:hover { background: var(--celeste); }
     .profile--link:hover .profile__arrow { translate: 0.15rem -0.15rem; }
   }
   .profile:has(.profile__link:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 3px; }

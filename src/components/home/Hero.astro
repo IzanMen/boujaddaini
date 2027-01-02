@@ -71,7 +71,7 @@ const lastHead = last.slice(0, last.length - lastWord.length);
         interlocutor desde la primera visita hasta la entrega.
       </p>
       <div class="hero__ctas">
-        <Button href={quoteHref} variant="ink" size="l" icon="arrow-right" data-evento="cta_presupuesto" data-ubicacion="cabecera">
+        <Button href={quoteHref} variant="azul" size="l" icon="arrow-right" data-evento="cta_presupuesto" data-ubicacion="cabecera">
           Pide presupuesto
         </Button>
         <Button href={whatsappHref('es')} variant="outline" size="l" iconStart="whatsapp" external data-evento="whatsapp_click" data-ubicacion="cabecera">
@@ -126,8 +126,8 @@ const lastHead = last.slice(0, last.length - lastWord.length);
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(70% 60% at 22% 38%, rgb(243 238 229 / 0.5), rgb(243 238 229 / 0) 70%),
-      linear-gradient(180deg, rgb(243 238 229 / 0.45) 0%, rgb(243 238 229 / 0) 20%, rgb(243 238 229 / 0) 76%, rgb(243 238 229 / 0.55) 100%);
+      radial-gradient(70% 60% at 22% 38%, rgb(244 247 250 / 0.5), rgb(244 247 250 / 0) 70%),
+      linear-gradient(180deg, rgb(244 247 250 / 0.45) 0%, rgb(244 247 250 / 0) 20%, rgb(244 247 250 / 0) 76%, rgb(244 247 250 / 0.55) 100%);
   }
 
   .hero__inner {
@@ -162,7 +162,7 @@ const lastHead = last.slice(0, last.length - lastWord.length);
      tildes y rabos (ó, y, p) sin cambiar el interlineado */
   .hero__line { display: block; overflow: clip; padding-block: 0.14em 0.28em; margin-block: -0.14em -0.28em; }
   .hero__line > span { display: block; }
-  .hero__title em { font-style: italic; font-weight: 300; letter-spacing: -0.03em; }
+  .hero__title em { font-style: italic; font-weight: 300; letter-spacing: -0.03em; color: var(--azul); }
   @media (prefers-reduced-motion: no-preference) {
     .hero__line > span { animation: line-up 1.05s var(--ease-out) both; animation-delay: calc(60ms + var(--d) * 90ms); }
   }
